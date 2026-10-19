@@ -1,0 +1,199 @@
+---
+import Base from "../../layouts/Base.astro";
+import FaqJsonLd from "../../components/FaqJsonLd.astro";
+
+const title = "Hot-Dip Galvanizing for Steel Grating: ISO 1461 vs ASTM A123";
+const description = "ISO 1461 and ASTM A123 galvanizing standards compared for steel grating. Zinc coating thickness requirements, minimum coating weights, adhesion tests, and how to specify the right standard for your project.";
+
+const faqs = [
+  ["What is the difference between ISO 1461 and ASTM A123?", "Both cover hot-dip galvanizing of fabricated steel, but they differ in minimum coating thickness. ISO 1461 specifies minimum local coating thickness of 45 μm for grating steel (t &lt; 6 mm) and 55 μm for thicker sections. ASTM A123 Grade 85 requires minimum average 85 μm for structural steel ≥6 mm thick. For typical grating bearing bars (3–6 mm thick), ISO 1461 at 45 μm minimum is standard for Anping suppliers; specify ASTM A123 Grade 65 (65 μm) when US codes apply."],
+  ["What is the typical zinc coating on hot-dip galvanized grating?", "For standard steel grating bearing bars (3–6 mm), ISO 1461 requires a minimum local coating of 45 μm and minimum mean coating of 55 μm. In practice, most hot-dip galvanizing produces 60–100 μm. ASTM A123 Grade 65 requires minimum average 65 μm for the 1.6–3.2 mm thickness range. Thicker coatings mean more zinc weight: 1 μm = approximately 7 g/m²."],
+  ["How long does hot-dip galvanized steel grating last outdoors?", "In a typical temperate environment (rural or suburban), hot-dip galvanized grating with a 60–80 μm coating lasts 30–50 years to first maintenance (defined as 5% surface rust). In coastal/marine environments, expect 15–25 years. In industrial atmospheres with SO₂ or acid mist, consider stainless steel instead. The ISO 9223 corrosivity categories (C1–C5) are the standard framework for estimating service life."],
+  ["Can I specify both ISO 1461 and ASTM A123 on the same project?", "Yes. Many international projects specify 'ISO 1461 or ASTM A123 Grade 65, whichever is more stringent'. Since Grade 65 requires 65 μm average vs ISO 1461's 55 μm mean for thin material, the dual specification effectively elevates the ISO 1461 minimum. This is a common approach for Middle East projects under US-designed facilities."],
+];
+
+const toolSchema = {
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: "2026-10-07",
+  dateModified: "2026-10-07",
+  inLanguage: "en",
+  url: "https://steelgratingcalculator.com/blog/hot-dip-galvanizing-iso-1461-vs-astm-a123/",
+  publisher: { "@type": "Organization", name: "SteelGratingCalculator", url: "https://steelgratingcalculator.com" },
+  mainEntityOfPage: "https://steelgratingcalculator.com/blog/hot-dip-galvanizing-iso-1461-vs-astm-a123/",
+};
+---
+<Base title={title} description={description} lang="en" ogType="article" {toolSchema}>
+  <article class="max-w-3xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-theme-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-theme-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="accent-text">Galvanizing Standards</span>
+    </nav>
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-xs font-mono accent-text uppercase tracking-wider">Technical Guide</span>
+        <span class="text-xs text-theme-muted">· 8 min read</span>
+      </div>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mb-4">Hot-Dip Galvanizing: ISO 1461 vs ASTM A123 for Steel Grating</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">ISO 1461 and ASTM A123 are the two dominant hot-dip galvanizing standards for steel grating. They use different measurement approaches and minimum thicknesses. This guide explains both, with a direct comparison for grating buyers.</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">Key Numbers</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">ISO 1461 grating (t &lt; 6mm):</strong> min local 45 μm / min mean 55 μm</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">ASTM A123 Grade 65:</strong> min average 65 μm (for 1.6–3.2 mm)</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Typical practice:</strong> 60–100 μm achieved in good Anping facilities</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> Zinc consumption: ~1 μm ≈ 7 g/m² ≈ 1.0% weight increase</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Why Galvanizing Standard Matters for Grating</h2>
+        <p>Steel grating in outdoor and industrial settings corrodes. Hot-dip galvanizing — immersing the fabricated grating in molten zinc at ~450°C — creates a zinc-iron alloy layer that provides both barrier and sacrificial cathodic protection. The standard you specify determines the minimum zinc layer thickness and therefore the corrosion protection service life.</p>
+        <p class="text-sm mt-2">Most Anping factories quote ISO 1461 by default. If your project engineer specifies ASTM A123, you need to explicitly state this in the RFQ — it has higher minimum thickness requirements for some material categories.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Coating Thickness Comparison</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-3 text-theme-muted font-medium">Material thickness</th>
+                <th class="text-right py-2 pr-3 text-theme-muted font-medium">ISO 1461 local min (μm)</th>
+                <th class="text-right py-2 pr-3 text-theme-muted font-medium">ISO 1461 mean min (μm)</th>
+                <th class="text-right py-2 text-theme-muted font-medium">ASTM A123 Grade (μm)</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["t < 1.5 mm", "35", "45", "Grade 25 (25)"],
+                ["1.5 mm ≤ t < 3 mm", "35", "45", "Grade 65 (65)"],
+                ["3 mm ≤ t < 6 mm", "45", "55", "Grade 65 (65)"],
+                ["t ≥ 6 mm", "55", "70", "Grade 85 (85)"],
+              ].map(([t, local, mean, astm]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-3 font-mono text-sm text-theme-primary">{t}</td>
+                  <td class="py-2.5 pr-3 text-right font-mono text-sm">{local}</td>
+                  <td class="py-2.5 pr-3 text-right font-mono text-sm">{mean}</td>
+                  <td class="py-2.5 text-right font-mono text-sm accent-text">{astm}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">Standard grating bearing bar thickness is 3–6 mm (ISO 1461 row 3). ASTM A123 Grade 65 requires 65 μm average vs ISO 1461's 55 μm mean minimum for this range.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">How Coating Is Measured</h2>
+        <div class="space-y-3 mt-3">
+          <div class="card">
+            <span class="font-semibold text-theme-primary text-sm">ISO 1461 — Local vs Mean</span>
+            <p class="text-sm text-theme-secondary mt-1">ISO 1461 specifies both a <em>local minimum</em> (single measurement at any point) and a <em>mean minimum</em> (average of multiple readings). Both must be met. Measurements are taken using magnetic flux or eddy-current gauges per ISO 2178.</p>
+          </div>
+          <div class="card">
+            <span class="font-semibold text-theme-primary text-sm">ASTM A123 — Average thickness</span>
+            <p class="text-sm text-theme-secondary mt-1">ASTM A123 specifies a minimum <em>average</em> coating thickness across a sample of readings. It does not specify a local minimum. Measurement is per ASTM E376. The Grade number (25/40/50/65/85) is the minimum average in μm.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Corrosivity Categories and Expected Life</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">ISO 9223 Category</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Typical environment</th>
+                <th class="text-right py-2 text-theme-muted font-medium">Life at 70 μm (yrs)</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["C1 — Very low", "Indoor dry (heated, climate-controlled)", "> 100"],
+                ["C2 — Low", "Rural / suburban, low humidity", "50–80"],
+                ["C3 — Medium", "Urban / light industrial", "25–40"],
+                ["C4 — High", "Industrial / coastal", "15–25"],
+                ["C5 — Very high", "Offshore marine / heavy industrial", "8–15"],
+              ].map(([cat, env, life]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm font-medium text-theme-primary">{cat}</td>
+                  <td class="py-2.5 pr-4 text-sm">{env}</td>
+                  <td class="py-2.5 text-right font-mono text-sm">{life}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">"Life" = years to first maintenance (5% rust appearance). Source: ISO 14713-1 service life tables. C5 environments: consider stainless steel grating instead of galvanized.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">How to Specify in Your RFQ</h2>
+        <p class="text-sm">Include one of these sentences in your purchase order or RFQ:</p>
+        <div class="space-y-3 mt-3">
+          <div class="card card-accent p-4">
+            <p class="text-xs font-mono text-theme-muted mb-1">Standard for Anping / UK projects:</p>
+            <p class="font-mono text-sm text-theme-primary">"Hot-dip galvanized to ISO 1461. Minimum local coating 45 μm, minimum mean coating 55 μm on all bearing bar surfaces."</p>
+          </div>
+          <div class="card card-accent p-4">
+            <p class="text-xs font-mono text-theme-muted mb-1">For US-designed projects:</p>
+            <p class="font-mono text-sm text-theme-primary">"Hot-dip galvanized to ASTM A123, Grade 65. Mill certificate required per heat."</p>
+          </div>
+          <div class="card card-accent p-4">
+            <p class="text-xs font-mono text-theme-muted mb-1">For dual-standard international projects:</p>
+            <p class="font-mono text-sm text-theme-primary">"Hot-dip galvanized to ISO 1461 or ASTM A123 Grade 65, whichever is more stringent."</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <FaqJsonLd items={faqs.map(([q, a]) => ({ question: q, answer: a }))} inLanguage="en" />
+    <div class="mt-10 pt-8 border-t border-theme">
+      <h2 class="text-xl font-semibold text-theme-primary mb-5">FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map(([q, a]) => (
+          <details class="card group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span class="font-medium text-theme-primary">{q}</span>
+              <svg class="w-5 h-5 text-theme-muted shrink-0 ml-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-theme-secondary leading-relaxed">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-2 gap-4">
+        <a href="/products/galvanized-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Product</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Hot-Dip Galvanized Steel Grating</h3>
+        </a>
+        <a href="/blog/steel-grating-price-per-m2/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Pricing Guide</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Steel Grating Price Per m² (2026)</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">Get quotes for ISO 1461 or ASTM A123 galvanized grating</p>
+      <p class="text-sm text-theme-muted mb-4">Specify your standard and coating requirement — verified Anping factories will quote with mill certificates.</p>
+      <a href="/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">Request a Quote →</a>
+    </div>
+
+  </article>
+</Base>

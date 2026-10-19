@@ -1,0 +1,141 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "铝合金格栅 — 6061-T6规格参数与采购指南 | SteelGratingCalculator";
+const description = "铝合金格栅（6061-T6/6063-T6）完整规格：重量参数、与钢格栅对比、防腐性能及FOB安平采购价格。船舶、移动平台和建筑装饰的轻量化首选。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/products/" class="hover:text-theme-primary transition-colors">产品目录</a>
+      <span>/</span>
+      <span class="accent-text">铝合金格栅</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">轻量化方案</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">铝合金格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">6061-T6铝合金制造，重量仅为同规格钢格栅的34%，自然氧化层提供天然防腐保护，无需涂层维护。适合船舶、移动平台和重量限制场合。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">与钢格栅对比</p>
+      <div class="grid grid-cols-2 gap-4 text-sm">
+        <div>
+          <p class="font-semibold text-theme-primary mb-1">铝合金格栅优势</p>
+          <ul class="space-y-1 text-theme-secondary text-xs">
+            <li>▸ 重量仅为碳钢的34%</li>
+            <li>▸ 自然氧化防腐，免维护</li>
+            <li>▸ 非磁性，非火花</li>
+            <li>▸ 导电性好</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-theme-primary mb-1">铝合金格栅局限</p>
+          <ul class="space-y-1 text-theme-secondary text-xs">
+            <li>▸ 承载能力低于同截面钢格栅</li>
+            <li>▸ 价格约为镀锌钢格栅的2–3倍</li>
+            <li>▸ 不耐碱性介质</li>
+            <li>▸ 与碳钢接触有电偶腐蚀风险</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">规格参数</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">规格</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">铝合金 kg/m²</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">钢格栅 kg/m²</th>
+                <th class="text-right py-2 text-theme-muted font-medium">重量比</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["25×5mm @ 30mm", "12.7", "37.1", "34%"],
+                ["25×5mm @ 25mm", "15.2", "44.5", "34%"],
+                ["30×5mm @ 30mm", "15.2", "44.6", "34%"],
+                ["38×5mm @ 30mm", "19.0", "55.8", "34%"],
+              ].map(([spec, al, steel, ratio]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{spec}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm accent-text">{al}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{steel}</td>
+                  <td class="py-2.5 text-right font-mono text-sm text-theme-muted">{ratio}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">铝合金密度2.7 g/cm³，碳钢7.85 g/cm³。同截面规格重量比约34%。</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">典型应用场景</h2>
+        <ul class="grid md:grid-cols-2 gap-2 mt-3 text-sm">
+          {[
+            "船舶甲板和轮机室走道", "游艇和休闲船只",
+            "建筑幕墙和装饰格栅", "移动作业平台",
+            "轨道车辆地板", "重量限制的高架平台",
+            "防火花要求的电气区域", "水处理设施（防电偶腐蚀除外）",
+          ].map(app => (
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full accent-bg shrink-0"></span>
+              <span class="text-theme-secondary">{app}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">合金与表面处理</h2>
+        <div class="space-y-2 mt-3">
+          {[
+            { grade: "6061-T6", note: "高强度铝合金，抗拉强度290 MPa，最常用于结构承重格栅" },
+            { grade: "6063-T6", note: "建筑级铝合金，强度略低但可阳极氧化处理，适合装饰场合" },
+            { grade: "阳极氧化", note: "氧化膜厚度10–25μm，增强耐腐蚀性，可着色" },
+          ].map(({ grade, note }) => (
+            <div class="card flex items-start gap-3">
+              <span class="font-mono text-sm accent-text shrink-0">{grade}</span>
+              <p class="text-sm text-theme-secondary">{note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/galvanized-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">替代方案</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">热镀锌钢格栅（更低成本）</h3>
+        </a>
+        <a href="/zh/products/stainless-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">替代方案</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">不锈钢格栅（食品/海工）</h3>
+        </a>
+        <a href="/zh/inquiry/?product=aluminum-grating" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">发送铝合金格栅询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取铝合金格栅 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">注明合金等级、规格和数量，工厂24小时内报价。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

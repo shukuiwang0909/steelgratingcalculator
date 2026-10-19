@@ -1,0 +1,153 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "热镀锌钢格栅 — ISO 1461规格参数与采购指南 | SteelGratingCalculator";
+const description = "热镀锌钢格栅完整规格：ISO 1461镀锌标准、锌层厚度、重量参数及FOB安平价格。户外、沿海和化工平台的标准防腐方案，使用寿命25–40年。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/products/" class="hover:text-theme-primary transition-colors">产品目录</a>
+      <span>/</span>
+      <span class="accent-text">热镀锌钢格栅</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">户外首选</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">热镀锌钢格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">符合 ISO 1461 热浸镀锌处理，锌铁合金层与钢材冶金结合，耐腐蚀性能远优于喷漆和电镀。标准户外使用寿命25–40年，零维护。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">关键技术指标</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">镀锌标准：</strong>ISO 1461 / GB/T 13912（中国等效标准）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">最低锌层厚度：</strong>局部45μm，平均55μm（承重扁钢3–6mm厚）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">实际锌层：</strong>安平工厂通常可达60–100μm</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">重量增加：</strong>裸钢基础上约+4%</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">常用热镀锌规格</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">规格</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">类型</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">裸钢（kg/m²）</th>
+                <th class="text-right py-2 text-theme-muted font-medium">热镀后（kg/m²）</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["25×5mm @ 30mm", "普通型", "37.1", "38.6"],
+                ["25×5mm @ 30mm", "防滑型", "39.0", "40.6"],
+                ["25×5mm @ 25mm", "普通型", "44.5", "46.3"],
+                ["30×5mm @ 30mm", "普通型", "44.6", "46.4"],
+                ["30×5mm @ 30mm", "防滑型", "46.8", "48.7"],
+                ["40×5mm @ 30mm", "普通型", "59.5", "61.9"],
+              ].map(([spec, type, bare, galv]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{spec}</td>
+                  <td class="py-2.5 pr-4 text-sm">{type}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{bare}</td>
+                  <td class="py-2.5 text-right font-mono text-sm accent-text">{galv}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">腐蚀性等级与使用寿命</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">ISO 9223 等级</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">典型环境</th>
+                <th class="text-right py-2 text-theme-muted font-medium">70μm锌层寿命（年）</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["C1 — 极低", "室内干燥", "> 100"],
+                ["C2 — 低", "农村/郊区", "50–80"],
+                ["C3 — 中", "城市/轻工业", "25–40"],
+                ["C4 — 高", "重工业/沿海", "15–25"],
+                ["C5 — 极高", "海上/化工", "8–15（建议选不锈钢）"],
+              ].map(([cat, env, life]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm font-medium text-theme-primary">{cat}</td>
+                  <td class="py-2.5 pr-4 text-sm">{env}</td>
+                  <td class="py-2.5 text-right font-mono text-sm">{life}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">寿命 = 首次出现5%锈迹前的年数。数据来源：ISO 14713-1服务寿命表。</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">适用场景</h2>
+        <ul class="grid md:grid-cols-2 gap-2 mt-3 text-sm">
+          {[
+            "户外工业走道和平台", "沿海和港口设施",
+            "水处理厂和污水处理", "化工厂外部区域",
+            "桥梁和市政维护通道", "农业和畜牧设施",
+            "石油化工户外平台", "市政排水沟盖板",
+          ].map(app => (
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full accent-bg shrink-0"></span>
+              <span class="text-theme-secondary">{app}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">询价须知</h2>
+        <ul class="list-disc pl-6 space-y-2 text-sm mt-2">
+          <li>说明执行标准：<strong class="text-theme-primary">ISO 1461</strong>（国际）或 ASTM A123（北美项目）</li>
+          <li>若有特殊锌层厚度要求（如NORSOK要求≥85μm），需在RFQ中明确注明</li>
+          <li>重量计算请按热镀后重量（裸钢×1.04）计算海运费</li>
+          <li>切割后现场焊接区域需用富锌漆补涂（ISO 1461第6.3条要求）</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/serrated-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">相关产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">防滑齿型钢格栅</h3>
+        </a>
+        <a href="/zh/products/stainless-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">替代方案</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">不锈钢格栅（高腐蚀环境）</h3>
+        </a>
+        <a href="/zh/inquiry/?product=galvanized-grating" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">发送热镀锌格栅询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取 ISO 1461 热镀锌格栅 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">提交规格和数量，24小时内获得含镀锌证书的报价单。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

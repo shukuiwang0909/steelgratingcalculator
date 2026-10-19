@@ -1,0 +1,143 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "排水沟盖板 — 规格参数与荷载等级 | SteelGratingCalculator";
+const description = "钢格栅排水沟盖板（沟盖）完整规格：荷载等级A–E、标准沟宽、开孔率、表面处理及FOB安平采购价格。工厂和道路排水沟专用。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/products/" class="hover:text-theme-primary transition-colors">产品目录</a>
+      <span>/</span>
+      <span class="accent-text">排水沟盖板</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">排水设计</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">排水沟盖板</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">钢格栅沟盖板是工厂地面、停车场和道路排水沟的标准配件。高开孔率（55–70%）确保快速排水，多种荷载等级覆盖行人到重型车辆需求。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">关键参数</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">荷载等级：</strong>BS EN 124 A15–F900 / BS 4592 B–D级</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">标准沟宽：</strong>100 / 150 / 200 / 300 / 400 / 600mm</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">开孔率：</strong>推荐≥45%，高排水场景选60–70%</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> 带框或不带框；可提供锁扣型（防偷盗）</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">荷载等级对照</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">等级</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">最大荷载（kN）</th>
+                <th class="text-left py-2 text-theme-muted font-medium">典型应用</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["A15", "15", "行人、自行车区域（广场、步行街）"],
+                ["B125", "125", "停车场、轻型车辆通道"],
+                ["C250", "250", "路边排水沟（慢车道）"],
+                ["D400", "400", "道路排水沟（主车道、工厂大门）"],
+                ["E600", "600", "码头、货场、重型叉车区域"],
+              ].map(([grade, load, use]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm accent-text font-semibold">{grade}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{load}</td>
+                  <td class="py-2.5 text-sm">{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">荷载等级参照 BS EN 124。工厂内走道选B125或C250；车辆通道选D400以上。</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">标准规格尺寸</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">沟宽（mm）</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">推荐盖板宽（mm）</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">承重扁钢</th>
+                <th class="text-left py-2 text-theme-muted font-medium">荷载等级</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["100", "130", "20×3mm @ 30mm", "A15–B125"],
+                ["150", "180", "20×3mm @ 30mm", "A15–B125"],
+                ["200", "230", "25×3mm @ 30mm", "B125–C250"],
+                ["300", "330", "25×5mm @ 30mm", "B125–D400"],
+                ["400", "430", "30×5mm @ 30mm", "C250–D400"],
+                ["600", "630", "40×5mm @ 25mm", "D400–E600"],
+              ].map(([width, cover, bb, grade]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{width}</td>
+                  <td class="py-2.5 pr-4 font-mono text-sm">{cover}</td>
+                  <td class="py-2.5 pr-4 font-mono text-sm">{bb}</td>
+                  <td class="py-2.5 text-sm text-theme-muted">{grade}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">表面处理选项</h2>
+        <div class="space-y-2 mt-3">
+          {[
+            { fin: "热镀锌（ISO 1461）", note: "室外排水沟标准处理，25年以上防腐寿命" },
+            { fin: "裸钢+防锈漆", note: "室内干燥场合，成本较低" },
+            { fin: "SS 304 不锈钢", note: "食品加工区域排水沟盖板" },
+            { fin: "SS 316L 不锈钢", note: "含氯消毒剂区域、沿海环境" },
+          ].map(({ fin, note }) => (
+            <div class="card flex items-start gap-3">
+              <span class="font-semibold text-sm accent-text shrink-0">{fin}</span>
+              <p class="text-sm text-theme-secondary">{note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/heavy-duty-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">相关产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">重型钢格栅（D400+）</h3>
+        </a>
+        <a href="/zh/applications/drainage-trench-covers/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">应用场景</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">排水沟与沟盖板应用</h3>
+        </a>
+        <a href="/zh/inquiry/?product=trench-covers" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">发送沟盖板询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取排水沟盖板 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">注明沟宽、荷载等级、数量和表面处理，24小时内报价。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

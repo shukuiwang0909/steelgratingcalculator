@@ -1,0 +1,230 @@
+---
+import Base from "../../layouts/Base.astro";
+import FaqJsonLd from "../../components/FaqJsonLd.astro";
+
+const title = "BS 4592 Steel Grating Standard: Load Classes & Selection Guide";
+const description = "Complete guide to BS 4592 open bar grating standard. Load classes I–IV, deflection limits, materials, testing, and how to select the right class for walkways, platforms, and vehicle areas.";
+
+const faqs = [
+  ["What is BS 4592 and what does it cover?", "BS 4592 is the British Standard for open bar gratings for floors and stair treads used in industrial and commercial buildings. It specifies dimensional tolerances, material requirements, load-bearing performance classes (I–IV), deflection limits, and marking requirements. It applies to steel, stainless steel, and aluminum gratings."],
+  ["What are the BS 4592 load classes?", "BS 4592 defines four load classes. Class I: 1.5 kN/m² — light pedestrian use (offices, residential). Class II: 5.0 kN/m² — industrial walkways and platforms, the most common class. Class III: 7.5 kN/m² — heavy industrial platforms and maintenance areas. Class IV: applies to vehicle loading — covers grating used in roadways, loading bays, and similar areas."],
+  ["What deflection limit does BS 4592 specify?", "BS 4592 specifies that maximum deflection under the design load must not exceed span/200, with an absolute limit of 10 mm. For example, a grating spanning 1,200 mm must not deflect more than 6 mm (1,200 ÷ 200). Deflection is measured at mid-span with the panel simply supported at its ends."],
+  ["Does BS 4592 cover serrated (anti-slip) grating?", "Yes. BS 4592 covers both plain and serrated bearing bars. For pedestrian use in wet, oily, or outdoor conditions, BS 4592 recommends anti-slip (serrated) gratings. The standard does not specify a minimum coefficient of friction, but GN 2.4 (UK Health and Safety guidance) recommends ≥0.36 for wet conditions."],
+];
+
+const toolSchema = {
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: "2026-10-04",
+  dateModified: "2026-10-04",
+  inLanguage: "en",
+  url: "https://steelgratingcalculator.com/blog/bs-4592-standard-guide/",
+  publisher: { "@type": "Organization", name: "SteelGratingCalculator", url: "https://steelgratingcalculator.com" },
+  mainEntityOfPage: "https://steelgratingcalculator.com/blog/bs-4592-standard-guide/",
+};
+---
+<Base title={title} description={description} lang="en" ogType="article" {toolSchema}>
+  <article class="max-w-3xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-theme-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-theme-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="accent-text">BS 4592 Guide</span>
+    </nav>
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-xs font-mono accent-text uppercase tracking-wider">Standards Guide</span>
+        <span class="text-xs text-theme-muted">· 9 min read</span>
+      </div>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mb-4">BS 4592 Steel Grating: Load Classes & Selection Guide</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">BS 4592 is the primary UK/international standard for open bar grating performance. This guide explains the four load classes, deflection requirements, material options, and how to select the right class for your application.</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">Quick Reference</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Most common class:</strong> Class II (5.0 kN/m²) — industrial walkways &amp; platforms</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Deflection limit:</strong> span / 200, max 10 mm</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Standard bearing bar:</strong> 25×5mm @ 30mm pitch</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> Anti-slip (serrated) required for wet/oily areas</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">What is BS 4592?</h2>
+        <p>BS 4592 — <em>Open bar grilles for floors and stair treads for industrial and commercial buildings</em> — is the principal British Standard governing steel grating performance. First published in 1970 and revised multiple times, the current version specifies:</p>
+        <ul class="list-disc pl-6 space-y-1 text-sm mt-2">
+          <li>Load classification and performance requirements</li>
+          <li>Deflection limits under design loads</li>
+          <li>Dimensional tolerances for panels and bearing bars</li>
+          <li>Material grades: carbon steel, stainless steel, aluminum</li>
+          <li>Surface treatment requirements (galvanizing, paint)</li>
+          <li>Marking and documentation</li>
+        </ul>
+        <p class="mt-3 text-sm">BS 4592 is widely used beyond the UK — engineers in Australia, the Middle East, and Southeast Asia regularly specify to this standard. ASTM A1011 (USA) and EN ISO 14122 (EU safety requirements for machinery access) are the equivalent frameworks in those regions.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">The Four Load Classes</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Class</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">UDL (kN/m²)</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Typical application</th>
+                <th class="text-left py-2 text-theme-muted font-medium">Typical spec</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["I", "1.5", "Light pedestrian: offices, residential stairs, roof access", "20×3mm @ 30mm"],
+                ["II", "5.0", "Industrial walkways, mezzanine floors, plant platforms (most common)", "25×5mm @ 30mm"],
+                ["III", "7.5", "Heavy industrial, mining, maintenance access, boiler platforms", "30×5mm @ 30mm"],
+                ["IV", "Vehicle load", "Roads, loading bays, trench covers under vehicle traffic", "40×5mm+ @ 30mm"],
+              ].map(([cl, udl, app, spec]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono font-semibold accent-text">Class {cl}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{udl}</td>
+                  <td class="py-2.5 pr-4 text-sm">{app}</td>
+                  <td class="py-2.5 text-sm font-mono text-theme-muted">{spec}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">Typical specs are guidance only. Verify with a structural engineer for spans &gt;1,200 mm or concentrated loads.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Deflection Requirements</h2>
+        <p>BS 4592 requires that maximum deflection at mid-span under the full design UDL must not exceed:</p>
+        <div class="card card-accent mt-3">
+          <p class="font-mono text-sm text-theme-primary">δ_max = span / 200, with absolute maximum of 10 mm</p>
+        </div>
+        <p class="mt-3 text-sm">This is measured with the panel simply supported at both ends under the design uniformly distributed load. Example:</p>
+        <ul class="list-disc pl-6 space-y-1 text-sm mt-2">
+          <li>Span 900 mm → max deflection 4.5 mm</li>
+          <li>Span 1,200 mm → max deflection 6.0 mm</li>
+          <li>Span 1,800 mm → max deflection 9.0 mm (not 10 mm, as span/200 = 9)</li>
+          <li>Span 2,100 mm → max deflection 10.0 mm (capped at absolute limit)</li>
+        </ul>
+        <p class="mt-3 text-sm">Use our <a href="/tools/bar-grating-load-capacity-calculator/" class="accent-text underline">load capacity calculator</a> to check deflection for your span and bearing bar specification before ordering.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Material Options Under BS 4592</h2>
+        <div class="space-y-3 mt-3">
+          {[
+            { mat: "Carbon steel (hot-dip galvanized)", grade: "S235JR / S275JR (Q235 / Q275)", note: "The most common choice for outdoor industrial use. Zinc coating per ISO 1461 provides corrosion protection for 25+ years. Suitable for all four load classes." },
+            { mat: "Stainless steel", grade: "1.4301 (304) or 1.4404 (316L)", note: "Required for food processing, chemical plants, and marine environments. 316L selected where chloride exposure is present. Expensive but often the only compliant choice for HACCP areas." },
+            { mat: "Aluminum", grade: "6061-T6 or 6063-T6", note: "For lightweight applications, non-sparking requirements, or areas where electrolytic corrosion with dissimilar metals is a concern. Lower load capacity per kg than steel — check deflection carefully for Class II and above." },
+          ].map(({ mat, grade, note }) => (
+            <div class="card">
+              <div class="flex items-start gap-3">
+                <div class="flex-1">
+                  <span class="font-semibold text-theme-primary text-sm">{mat}</span>
+                  <span class="text-xs font-mono text-theme-muted ml-2">{grade}</span>
+                  <p class="text-sm text-theme-secondary mt-1">{note}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Selecting the Right Class</h2>
+        <p class="text-sm mb-3">A quick decision framework:</p>
+        <div class="space-y-2">
+          {[
+            { q: "Is this a vehicle roadway or loading bay?", a: "Class IV. Confirm wheel loads and point load rating with the manufacturer." },
+            { q: "Is this a heavy industrial platform (mining, steelworks, refinery)?", a: "Class III minimum. Confirm with structural engineer for spans &gt;1,500 mm." },
+            { q: "Is this a standard industrial walkway, mezzanine, or plant access platform?", a: "Class II (5.0 kN/m²) — covers the vast majority of industrial applications." },
+            { q: "Is this light-duty: roof access hatch, residential loft, data centre access floor?", a: "Class I (1.5 kN/m²). Confirm span does not exceed 900–1,200 mm for 20×3mm spec." },
+            { q: "Is the area wet, oily, or outdoors?", a: "Serrated (anti-slip) bearing bars required regardless of load class. Standard serration depth is 1.5 mm." },
+          ].map(({ q, a }) => (
+            <div class="card">
+              <p class="text-sm font-medium text-theme-primary mb-1">Q: {q}</p>
+              <p class="text-sm text-theme-secondary">A: {a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">BS 4592 vs EN ISO 14122</h2>
+        <p class="text-sm">Engineers in the EU often reference EN ISO 14122-2 (Safety of machinery — permanent means of access — Part 2: working platforms and walkways) alongside BS 4592. Key differences:</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Parameter</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">BS 4592</th>
+                <th class="text-right py-2 text-theme-muted font-medium">EN ISO 14122-2</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["Min design load (walkways)", "5.0 kN/m²", "3.0 kN/m²"],
+                ["Point load (maintenance)", "Not specified", "1.5 kN at any point"],
+                ["Max mesh opening (foot)", "Not specified", "20 mm maximum"],
+                ["Anti-slip requirement", "Recommended wet/oily", "Mandatory for slopes &gt;4°"],
+              ].map(([p, bs, en]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm">{p}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm text-theme-primary">{bs}</td>
+                  <td class="py-2.5 text-right font-mono text-sm text-theme-primary">{en}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">When specifying for machinery or equipment access in EU member states, comply with both BS 4592 load class AND EN ISO 14122-2 opening size requirements.</p>
+      </section>
+
+    </div>
+
+    <FaqJsonLd items={faqs.map(([q, a]) => ({ question: q, answer: a }))} inLanguage="en" />
+    <div class="mt-10 pt-8 border-t border-theme">
+      <h2 class="text-xl font-semibold text-theme-primary mb-5">FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map(([q, a]) => (
+          <details class="card group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span class="font-medium text-theme-primary">{q}</span>
+              <svg class="w-5 h-5 text-theme-muted shrink-0 ml-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-theme-secondary leading-relaxed">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-2 gap-4">
+        <a href="/tools/bar-grating-load-capacity-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Free Tool</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Bar Grating Load Capacity Calculator</h3>
+        </a>
+        <a href="/blog/plain-vs-serrated-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Selection Guide</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Plain vs Serrated: When Do You Need Anti-Slip?</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">Source BS 4592-compliant grating from verified Anping factories</p>
+      <p class="text-sm text-theme-muted mb-4">Specify your load class, span, and finish — receive itemised quotations.</p>
+      <a href="/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">Request a Quote →</a>
+    </div>
+
+  </article>
+</Base>

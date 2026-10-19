@@ -1,0 +1,142 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "不锈钢格栅 — 304/316L规格参数与应用指南 | SteelGratingCalculator";
+const description = "304和316L不锈钢格栅完整规格：材质对比、HACCP合规性、重量参数及FOB安平采购价格。食品加工、制药和海洋环境的标准选择。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/products/" class="hover:text-theme-primary transition-colors">产品目录</a>
+      <span>/</span>
+      <span class="accent-text">不锈钢格栅</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">食品/医药/海工</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">不锈钢格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">304和316L不锈钢制造，适用于食品加工、制药生产和极端腐蚀环境。无需表面涂层，符合HACCP卫生要求。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">材质快速对比</p>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div>
+          <p class="font-semibold text-theme-primary mb-1">SS 304（1.4301）</p>
+          <ul class="space-y-1 text-theme-secondary text-xs">
+            <li>▸ 耐大多数工业环境腐蚀</li>
+            <li>▸ 不耐氯化物环境（点蚀风险）</li>
+            <li>▸ 适合食品、医药室内区域</li>
+            <li>▸ 价格相对较低</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-theme-primary mb-1">SS 316L（1.4404）</p>
+          <ul class="space-y-1 text-theme-secondary text-xs">
+            <li>▸ 含钼，耐氯化物腐蚀</li>
+            <li>▸ 适合沿海、海洋、化工和盐水环境</li>
+            <li>▸ L级含碳量低，适合焊接</li>
+            <li>▸ 价格比304约高20–30%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">常用规格参数</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">规格</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">SS 304 kg/m²</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">SS 316L kg/m²</th>
+                <th class="text-right py-2 text-theme-muted font-medium">参考价 USD/m²</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["20×3mm @ 30mm", "21.8", "21.9", "22–35"],
+                ["25×5mm @ 30mm", "37.5", "37.7", "35–55"],
+                ["25×5mm @ 30mm（防滑）", "39.4", "39.6", "38–58"],
+                ["30×5mm @ 30mm", "45.0", "45.2", "42–65"],
+                ["25×5mm @ 25mm", "45.0", "45.2", "42–65"],
+              ].map(([spec, ss304, ss316, price]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{spec}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{ss304}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{ss316}</td>
+                  <td class="py-2.5 text-right font-mono text-sm accent-text">{price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">参考价为FOB天津，300m²订单，2026年。实际价格随钢材市场波动。</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">材质选择指南</h2>
+        <div class="space-y-3 mt-3">
+          {[
+            { grade: "SS 304", when: "食品加工室内区（非盐水接触）、制药生产区、啤酒/饮料厂" },
+            { grade: "SS 316L", when: "海上平台飞溅区、含氯消毒剂区域、海鲜加工、化工储罐区" },
+            { grade: "双相钢 2205（1.4462）", when: "NORSOK M-001要求的飞溅区、高腐蚀性化工环境" },
+          ].map(({ grade, when }) => (
+            <div class="card">
+              <span class="font-mono text-sm accent-text">{grade}</span>
+              <p class="text-sm text-theme-secondary mt-0.5">推荐场景：{when}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">表面处理选项</h2>
+        <div class="space-y-2 mt-3">
+          {[
+            { finish: "2B（冷轧磨砂）", note: "标准出厂表面，适合大多数工业用途" },
+            { finish: "No. 4（拉丝）", note: "单向纹理，适合食品和医药行业，易于清洁" },
+            { finish: "BA（镜面）", note: "高光洁度，用于高要求卫生场所" },
+            { finish: "电解抛光（EP）", note: "HACCP食品接触面最高标准，Ra ≤ 0.8μm" },
+          ].map(({ finish, note }) => (
+            <div class="card flex items-start gap-3">
+              <span class="font-mono text-sm accent-text shrink-0">{finish}</span>
+              <p class="text-sm text-theme-secondary">{note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/galvanized-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">替代方案</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">热镀锌格栅（成本更低）</h3>
+        </a>
+        <a href="/zh/applications/food-processing/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">应用场景</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">食品加工与制药</h3>
+        </a>
+        <a href="/zh/inquiry/?product=stainless-grating" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">发送不锈钢格栅询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取不锈钢格栅 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">注明材质等级（304/316L）、规格和数量，工厂24小时内报价。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

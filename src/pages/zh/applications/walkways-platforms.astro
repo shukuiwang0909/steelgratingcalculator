@@ -1,0 +1,116 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "钢格栅走道与平台应用 — 选型规范指南 | SteelGratingCalculator";
+const description = "工业走道和高架平台钢格栅选型指南：防滑要求、荷载等级、热镀锌规格和OSHA/BS 4592合规参数。安平工厂采购指引。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/applications/" class="hover:text-theme-primary transition-colors">应用场景</a>
+      <span>/</span>
+      <span class="accent-text">走道与平台</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">最常见应用</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">工业走道与平台钢格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">工业走道、高架平台和过桥是钢格栅最常见的应用场景。潮湿或户外环境必须选择防滑齿型热镀锌格栅，满足OSHA和BS 4592的防滑要求。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">推荐规格（标准工业走道）</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">承重扁钢：</strong>25×5mm，间距30mm（BS 4592 Class II，5.0 kN/m²）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">表面处理：</strong>防滑齿型 + 热镀锌 ISO 1461</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">最大跨距：</strong>1,200mm（简支，挠度≤6mm）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> 重量：约38.6 kg/m²（热镀锌后）</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">选型要点</h2>
+        <div class="space-y-3 mt-3">
+          {[
+            { title: "承重扁钢截面", detail: "根据荷载等级和跨距选择。标准工业走道：25×5mm @ 30mm；重型平台：30×5mm @ 30mm；最大跨距1,800mm+：50×5mm。" },
+            { title: "防滑要求", detail: "室外、潮湿或有油污的走道必须选防滑齿型。干燥室内可选普通平面型，但防滑齿型价格差异仅5–12%，通常建议统一选防滑型。" },
+            { title: "表面处理", detail: "户外走道：热镀锌 ISO 1461（最小55μm平均）。食品加工：不锈钢316L。沿海重要设施：加厚镀锌（85μm+）或双相钢。" },
+            { title: "开孔率", detail: "标准格栅开孔率约55–70%，适合行人走道。若有粉尘污染或防坠物要求，可在格栅下加钢板网衬托。" },
+          ].map(({ title: t, detail }) => (
+            <div class="card">
+              <span class="font-semibold text-theme-primary text-sm">{t}</span>
+              <p class="text-sm text-theme-secondary mt-1">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">合规标准</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">标准</th>
+                <th class="text-left py-2 text-theme-muted font-medium">走道/平台相关要求</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["OSHA 1910.22", "工业走道宽度≥28英寸（711mm）；防滑表面要求"],
+                ["BS 4592 Class II", "工业走道荷载 5.0 kN/m²；挠度≤跨距/200"],
+                ["EN ISO 14122-2", "走道宽度≥500mm；坡度>4°必须防滑"],
+                ["NORSOK M-001", "海上平台走道：防滑齿型强制要求"],
+              ].map(([std, req]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{std}</td>
+                  <td class="py-2.5 text-sm">{req}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">安装注意事项</h2>
+        <ul class="list-disc pl-6 space-y-2 text-sm mt-2">
+          <li>固定夹间距：推荐每隔1,200mm设一对固定夹，端部设置固定夹</li>
+          <li>两侧踢脚板：OSHA要求4英寸（100mm）高踢脚板防止物件滚落</li>
+          <li>格栅方向：承重扁钢垂直于主走向，以最大化承载效率</li>
+          <li>热镀锌切割：现场切割后须用富锌漆补涂切割端面</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/serrated-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">推荐产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">防滑齿型钢格栅</h3>
+        </a>
+        <a href="/zh/tools/steel-grating-weight-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">计算工具</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">重量计算器</h3>
+        </a>
+        <a href="/zh/inquiry/?application=walkways" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">走道平台格栅询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取走道平台钢格栅 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">描述应用场景和荷载条件，安平工厂推荐最合适的规格并报价。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

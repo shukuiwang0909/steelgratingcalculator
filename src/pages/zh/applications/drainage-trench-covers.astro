@@ -1,0 +1,123 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "排水沟与沟盖板 — 钢格栅选型指南 | SteelGratingCalculator";
+const description = "工厂和道路排水沟钢格栅盖板选型：荷载等级A15–E600、开孔率要求、标准沟宽尺寸及FOB安平采购价格。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/applications/" class="hover:text-theme-primary transition-colors">应用场景</a>
+      <span>/</span>
+      <span class="accent-text">排水沟盖板</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">排水设计</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">排水沟与沟盖板</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">钢格栅沟盖板兼顾排水效率（高开孔率）和承重能力（覆盖行人到重型车辆荷载）。正确选择沟宽和荷载等级是关键。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">选型原则</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">开孔率：</strong>推荐≥45%；快排水场景选60–70%</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">荷载等级：</strong>行人区B125；道路区D400；重工业E600</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">沟宽：</strong>100–600mm标准，超过600mm建议分段</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> 室外：热镀锌ISO 1461；食品区：SS 316L</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">荷载等级选择</h2>
+        <div class="space-y-3 mt-3">
+          {[
+            { grade: "A15（15kN）", when: "行人区、广场、步行街、自行车区域", spec: "20×3mm @ 30mm，沟宽≤200mm" },
+            { grade: "B125（125kN）", when: "停车场、厂区内部轻型车辆通道、走道两侧", spec: "25×3mm @ 30mm，沟宽≤300mm" },
+            { grade: "C250（250kN）", when: "市政道路路边沟、慢车道、工厂主通道", spec: "25×5mm @ 30mm，沟宽≤400mm" },
+            { grade: "D400（400kN）", when: "城市主干道、工厂门口大门、货车通道", spec: "30×5mm @ 25mm，沟宽≤600mm" },
+            { grade: "E600（600kN）", when: "港口码头、矿山重型车辆区域、工厂货场", spec: "40×5mm @ 25mm，沟宽≤600mm" },
+          ].map(({ grade, when, spec }) => (
+            <div class="card">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-sm accent-text">{grade}</span>
+              </div>
+              <p class="text-sm text-theme-secondary mb-0.5">适用：{when}</p>
+              <p class="text-xs font-mono text-theme-muted">推荐规格：{spec}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">带框与不带框</h2>
+        <div class="grid md:grid-cols-2 gap-4 mt-3">
+          <div class="card">
+            <p class="font-semibold text-theme-primary text-sm mb-2">带角钢框</p>
+            <ul class="space-y-1 text-sm text-theme-secondary">
+              <li>▸ 盖板落入沟槽，安装更稳固</li>
+              <li>▸ 防止盖板横向移位</li>
+              <li>▸ 适合车辆荷载区域（D400+）</li>
+              <li>▸ 框架通常与盖板一起热镀锌</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p class="font-semibold text-theme-primary text-sm mb-2">不带框（平放）</p>
+            <ul class="space-y-1 text-sm text-theme-secondary">
+              <li>▸ 直接放置于沟槽边缘</li>
+              <li>▸ 成本较低，安装简便</li>
+              <li>▸ 适合行人区域（A15–B125）</li>
+              <li>▸ 重量较轻，便于维修翻开</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">使用我们的工具验算</h2>
+        <div class="grid md:grid-cols-2 gap-4 mt-3">
+          <a href="/zh/tools/open-area-percentage-calculator/" class="card card-accent group">
+            <span class="text-xs font-mono accent-text uppercase tracking-wider">计算工具</span>
+            <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">开孔率计算器</h3>
+            <p class="text-sm text-theme-secondary mt-1">计算任意规格格栅的开孔率百分比</p>
+          </a>
+          <a href="/zh/tools/bar-grating-load-capacity-calculator/" class="card card-accent group">
+            <span class="text-xs font-mono accent-text uppercase tracking-wider">计算工具</span>
+            <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">承载能力计算器</h3>
+            <p class="text-sm text-theme-secondary mt-1">验算指定跨距和规格的允许荷载</p>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/trench-covers/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">推荐产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">排水沟盖板</h3>
+        </a>
+        <a href="/zh/products/heavy-duty-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">重型方案</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">重型钢格栅（D400+）</h3>
+        </a>
+        <a href="/zh/inquiry/?application=trench-covers" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">排水沟盖板询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取排水沟盖板 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">注明沟宽、荷载等级、数量和表面处理，工厂24小时内报价。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

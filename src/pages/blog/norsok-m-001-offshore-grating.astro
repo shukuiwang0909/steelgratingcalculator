@@ -1,0 +1,191 @@
+---
+import Base from "../../layouts/Base.astro";
+import FaqJsonLd from "../../components/FaqJsonLd.astro";
+
+const title = "NORSOK M-001 Offshore Grating: Material & Specification Guide";
+const description = "NORSOK M-001 grating requirements for offshore oil and gas platforms. Material selection, coating systems, anti-slip requirements, and how to source compliant grating from Anping manufacturers.";
+
+const faqs = [
+  ["What does NORSOK M-001 require for steel grating?", "NORSOK M-001 (Materials selection) governs material selection for Norwegian offshore facilities. For structural flooring and walkways, it requires grating to be carbon steel with minimum yield strength 235 MPa (S235), or duplex/super duplex stainless steel in corrosive or splash zones. Hot-dip galvanizing is required for carbon steel in atmospheric zone (ISO 1461 minimum 85 μm). The standard also references NORSOK M-501 for coating systems."],
+  ["What anti-slip grating does NORSOK require offshore?", "NORSOK M-001 and the associated Norwegian offshore safety regulations (Aktivitetsforskriften) require anti-slip surfaces for all walkways, platforms, and stair treads that may be wet or exposed to hydrocarbons. Serrated grating with minimum 1.5 mm serration depth is the standard solution. For elevated risk areas (helidecks, emergency escape routes), certified non-slip overlays may also be required."],
+  ["Can Chinese Anping factories supply NORSOK-compliant grating?", "Yes. Several Anping factories have supplied to offshore projects with NORSOK requirements. They can provide EN 10025-2 S235JR/S275JR mill certificates (equivalent to the base steel requirement), hot-dip galvanize to ISO 1461, and issue test reports to project-specified formats. For fully certified NORSOK projects, third-party inspection (Bureau Veritas, DNV, LRQA) is typically required — this is arranged by the buyer, not the factory."],
+  ["What is the difference between NORSOK M-001 and M-501?", "NORSOK M-001 covers material selection decisions — which base material and general corrosion protection approach to use in each exposure zone. NORSOK M-501 covers the specific coating systems — paint schemes, surface preparation grades (Sa 2.5 for offshore), dry film thickness, and qualification testing. For galvanized grating, M-001 applies; for painted structural steel, both M-001 and M-501 apply."],
+];
+
+const toolSchema = {
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: "2026-10-14",
+  dateModified: "2026-10-14",
+  inLanguage: "en",
+  url: "https://steelgratingcalculator.com/blog/norsok-m-001-offshore-grating/",
+  publisher: { "@type": "Organization", name: "SteelGratingCalculator", url: "https://steelgratingcalculator.com" },
+  mainEntityOfPage: "https://steelgratingcalculator.com/blog/norsok-m-001-offshore-grating/",
+};
+---
+<Base title={title} description={description} lang="en" ogType="article" {toolSchema}>
+  <article class="max-w-3xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-theme-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-theme-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="accent-text">NORSOK M-001 Grating Guide</span>
+    </nav>
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-xs font-mono accent-text uppercase tracking-wider">Offshore Standards</span>
+        <span class="text-xs text-theme-muted">· 9 min read</span>
+      </div>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mb-4">NORSOK M-001 Offshore Grating: Material &amp; Specification Guide</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">NORSOK M-001 sets the material selection framework for Norwegian offshore oil and gas facilities. This guide explains what it means for grating specification, the corrosivity zone requirements, and how to procure compliant panels.</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">Key Requirements</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Base steel:</strong> S235JR/S275JR minimum (EN 10025-2)</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Galvanizing:</strong> ISO 1461 minimum 85 μm in atmospheric zone</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Anti-slip:</strong> serrated bearing bars required on all walkways</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> Splash/immersion zones: duplex or SDSS required (not galvanized carbon)</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">The NORSOK Standard Set</h2>
+        <p>NORSOK standards are a set of industry standards developed by the Norwegian petroleum industry to ensure safety, cost-effectiveness, and environmental compliance in offshore operations. They are publicly available and widely referenced internationally — particularly in projects governed by Statoil/Equinor, Aker Solutions, and their supply chains.</p>
+        <div class="space-y-2 mt-3">
+          {[
+            { std: "NORSOK M-001", scope: "Materials selection — defines which materials are appropriate for each corrosivity zone" },
+            { std: "NORSOK M-501", scope: "Surface preparation and protective coatings — paint schemes, DFT, adhesion testing" },
+            { std: "NORSOK M-120", scope: "Material data sheets for structural and pressure-containing metallic materials" },
+            { std: "NORSOK S-002", scope: "Working environment (access, egress, safety requirements for platforms)" },
+          ].map(({ std, scope }) => (
+            <div class="card">
+              <span class="font-mono text-sm accent-text">{std}</span>
+              <p class="text-sm text-theme-secondary mt-0.5">{scope}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Corrosivity Zones and Material Requirements</h2>
+        <p class="text-sm">NORSOK M-001 divides offshore facilities into exposure zones. For grating, the three most relevant are:</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Zone</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Location</th>
+                <th class="text-left py-2 text-theme-muted font-medium">Grating requirement</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["Atmospheric (external)", "Topsides above splash zone, deck walkways", "Carbon steel S235, hot-dip galvanized ISO 1461 ≥85 μm"],
+                ["Splash zone", "Between lowest and highest tide, with wave action", "Duplex stainless (1.4462) or super duplex (1.4410) — galvanized carbon NOT accepted"],
+                ["Immersion zone", "Below waterline", "Not applicable for standard grating; note only for drain trenches/sumps"],
+              ].map(([zone, loc, req]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm font-semibold text-theme-primary">{zone}</td>
+                  <td class="py-2.5 pr-4 text-sm">{loc}</td>
+                  <td class="py-2.5 text-sm">{req}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">For most topside walkways, atmospheric zone galvanized carbon steel grating is sufficient. Confirm zone classification with the project structural engineer.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Grating Specification for NORSOK Projects</h2>
+        <p class="text-sm">A compliant grating specification for a typical offshore topside walkway (atmospheric zone, wet conditions):</p>
+        <div class="card card-accent mt-3 space-y-2 text-sm">
+          <p><span class="font-semibold text-theme-primary">Material:</span> Carbon steel S235JR to EN 10025-2; mill certificate (EN 10204 3.1) required</p>
+          <p><span class="font-semibold text-theme-primary">Bearing bars:</span> 25×5mm serrated, @ 30mm pitch</p>
+          <p><span class="font-semibold text-theme-primary">Cross bars:</span> ⌀6mm round @ 50mm pitch (twisted square acceptable)</p>
+          <p><span class="font-semibold text-theme-primary">Panel size:</span> 1,000×6,000mm standard; cut to project dimensions</p>
+          <p><span class="font-semibold text-theme-primary">Surface treatment:</span> Hot-dip galvanized to ISO 1461, minimum local coating 55 μm, minimum mean coating 85 μm</p>
+          <p><span class="font-semibold text-theme-primary">Load class:</span> BS 4592 Class II (5.0 kN/m²) minimum</p>
+          <p><span class="font-semibold text-theme-primary">Inspection:</span> Third-party inspection (DNV/BV) at manufacturer's facility before shipment</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Sourcing NORSOK-Compliant Grating from Anping</h2>
+        <p>Many Anping factories have supplied to offshore projects. To procure compliantly:</p>
+        <ol class="list-decimal pl-6 space-y-2 text-sm mt-3">
+          <li><strong class="text-theme-primary">Request EN 10025-2 mill certificate (3.1):</strong> This is the European equivalent of ASTM A36 — standard for offshore structural steel. Not all Anping factories hold this; specify it explicitly in your RFQ.</li>
+          <li><strong class="text-theme-primary">Specify ISO 1461 with minimum mean 85 μm:</strong> Most factories quote 45–55 μm minimum (standard commercial). The NORSOK-elevated 85 μm mean requires more zinc — confirm with factory and request coating thickness records.</li>
+          <li><strong class="text-theme-primary">Arrange third-party inspection:</strong> DNV, Bureau Veritas, Lloyd's Register, and LRQA all have offices in Tianjin and can conduct pre-shipment inspection. Cost is typically USD 800–1,500 per visit.</li>
+          <li><strong class="text-theme-primary">Include dimensional tolerances in PO:</strong> Reference EN 1090-2 (execution of steel structures) for tolerance class EXC2 or EXC3 as required by the project specification.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Duplex Stainless Steel Grating for Splash Zones</h2>
+        <p class="text-sm">For splash zone locations, NORSOK M-001 prohibits galvanized carbon steel. The compliant options are:</p>
+        <div class="space-y-3 mt-3">
+          {[
+            { grade: "1.4462 (Duplex 2205)", pren: "34–36", note: "Standard duplex, suitable for most offshore atmospheric and splash zone applications. 3× cost premium over galvanized carbon steel." },
+            { grade: "1.4410 (Super Duplex 2507)", pren: "42–45", note: "Required for very aggressive service (produced water, H₂S, chlorides). High cost — typically reserved for critical process areas only." },
+            { grade: "1.4301 (Austenitic 304)", pren: "18–20", note: "Not suitable for splash zone with chlorides. Pitting risk. Used only for indoor non-corrosive applications." },
+          ].map(({ grade, pren, note }) => (
+            <div class="card">
+              <div class="flex items-center gap-3 mb-1">
+                <span class="font-mono text-sm accent-text">{grade}</span>
+                <span class="text-xs text-theme-muted">PREN {pren}</span>
+              </div>
+              <p class="text-sm text-theme-secondary">{note}</p>
+            </div>
+          ))}
+        </div>
+        <p class="text-xs text-theme-muted mt-2">PREN = Pitting Resistance Equivalent Number. NORSOK M-001 recommends minimum PREN 40 for splash zone on NCS (Norwegian Continental Shelf).</p>
+      </section>
+
+    </div>
+
+    <FaqJsonLd items={faqs.map(([q, a]) => ({ question: q, answer: a }))} inLanguage="en" />
+    <div class="mt-10 pt-8 border-t border-theme">
+      <h2 class="text-xl font-semibold text-theme-primary mb-5">FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map(([q, a]) => (
+          <details class="card group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span class="font-medium text-theme-primary">{q}</span>
+              <svg class="w-5 h-5 text-theme-muted shrink-0 ml-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-theme-secondary leading-relaxed">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-2 gap-4">
+        <a href="/blog/hot-dip-galvanizing-iso-1461-vs-astm-a123/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Technical Guide</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">ISO 1461 vs ASTM A123 Galvanizing</h3>
+        </a>
+        <a href="/products/stainless-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Product</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Stainless Steel Grating</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">Source NORSOK-compatible grating for offshore projects</p>
+      <p class="text-sm text-theme-muted mb-4">Specify zone, material grade, and coating requirement. We connect you with factories experienced in offshore supply.</p>
+      <a href="/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">Request a Quote →</a>
+    </div>
+
+  </article>
+</Base>

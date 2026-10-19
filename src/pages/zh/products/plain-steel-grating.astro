@@ -1,0 +1,147 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "普通钢格栅规格参数 — 安平产区采购指南 | SteelGratingCalculator";
+const description = "普通型（平面型）钢格栅完整规格：承重扁钢截面、间距、面板尺寸、重量参数和FOB安平采购价格。适用于室内工业地板、夹层平台和走道。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/products/" class="hover:text-theme-primary transition-colors">产品目录</a>
+      <span>/</span>
+      <span class="accent-text">普通钢格栅</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">产品规格</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">普通钢格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">承重扁钢与横杆高压焊接，表面光滑。安平产区最常用规格，适用于干燥室内工业地板、设备基座和走道平台。</p>
+    </div>
+
+    <div class="mb-8 p-4 bg-theme-tertiary rounded-xl border border-theme flex items-center gap-4">
+      <div class="flex-1">
+        <p class="text-sm font-medium text-theme-primary">在线计算任意规格重量</p>
+        <p class="text-xs text-theme-muted">输入承重扁钢截面和间距，即时获得每平方米重量和订单总重。</p>
+      </div>
+      <a href="/zh/tools/steel-grating-weight-calculator/" class="text-sm accent-text font-semibold hover:opacity-80 transition-opacity shrink-0 whitespace-nowrap">重量计算器 →</a>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">产品特点</h2>
+        <div class="grid md:grid-cols-3 gap-3 mt-4">
+          {[
+            { label: "制造方式", value: "高压焊接" },
+            { label: "表面处理", value: "裸钢 / 热镀锌 / 喷漆" },
+            { label: "开孔率", value: "55–70%" },
+          ].map(({ label, value }) => (
+            <div class="bg-theme-tertiary rounded-lg p-4 border border-theme text-center">
+              <div class="text-xs text-theme-muted font-medium uppercase tracking-wide mb-1">{label}</div>
+              <div class="font-semibold accent-text">{value}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">常用规格参数</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">承重扁钢（高×厚）</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">间距（mm）</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">重量（kg/m²）</th>
+                <th class="text-left py-2 text-theme-muted font-medium">典型应用</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["20×3mm", "30", "21.5", "轻荷载、室内地板"],
+                ["25×3mm", "30", "26.9", "轻型工业走道"],
+                ["25×5mm", "30", "37.1", "标准工业地板（最常用）"],
+                ["30×5mm", "30", "44.6", "中重型平台"],
+                ["40×5mm", "30", "59.5", "重型工业平台"],
+                ["50×5mm", "30", "74.4", "大跨距重荷载"],
+              ].map(([bb, pitch, kg, use]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{bb}</td>
+                  <td class="py-2.5 pr-4 font-mono text-sm">{pitch}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm accent-text">{kg}</td>
+                  <td class="py-2.5 text-sm text-theme-muted">{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">重量为裸钢理论值。热镀锌后约增加4%。横杆：⌀6mm圆钢，间距50mm。</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">标准面板尺寸</h2>
+        <ul class="list-disc pl-6 space-y-1 text-sm mt-2">
+          <li>标准出厂尺寸：<strong class="text-theme-primary">1,000×6,000mm</strong>（常规出货）</li>
+          <li>定制宽度：500–2,000mm</li>
+          <li>定制长度：500–6,100mm</li>
+          <li>最小订单数量：通常为1吨（约25–50m²，视规格）</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">适用标准</h2>
+        <div class="space-y-2 mt-3">
+          {[
+            ["GB/T 12755-2022", "中国国家标准，安平工厂默认执行"],
+            ["NAAMM MBG 531", "北美标准，出口美国项目可提供"],
+            ["BS 4592", "英国/国际标准，荷载等级I–IV"],
+          ].map(([std, note]) => (
+            <div class="card">
+              <span class="font-mono text-sm accent-text">{std}</span>
+              <p class="text-sm text-theme-secondary mt-0.5">{note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">询价须知</h2>
+        <ul class="list-decimal pl-6 space-y-2 text-sm mt-2">
+          <li>明确<strong class="text-theme-primary">承重扁钢截面（高×厚）</strong>和<strong class="text-theme-primary">间距</strong></li>
+          <li>说明<strong class="text-theme-primary">面板尺寸</strong>或是否需要按图切割</li>
+          <li>确认<strong class="text-theme-primary">表面处理方式</strong>：裸钢/热镀锌/喷漆</li>
+          <li>提供<strong class="text-theme-primary">数量</strong>（m² 或吨）和目的港</li>
+          <li>说明<strong class="text-theme-primary">执行标准</strong>（GB/T 12755、NAAMM 或 BS 4592）</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/serrated-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">相关产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">防滑齿型钢格栅</h3>
+        </a>
+        <a href="/zh/products/galvanized-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">相关产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">热镀锌钢格栅</h3>
+        </a>
+        <a href="/zh/inquiry/?product=plain-grating" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">发送普通钢格栅询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">在线提交规格要求，安平工厂24小时内回复含明细的报价单。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

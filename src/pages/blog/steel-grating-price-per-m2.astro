@@ -1,0 +1,187 @@
+---
+import Base from "../../layouts/Base.astro";
+import FaqJsonLd from "../../components/FaqJsonLd.astro";
+
+const title = "Steel Grating Price Per m² — 2026 FOB Anping Buyer's Guide";
+const description = "Realistic steel grating prices per m² FOB Anping, China (2026). Carbon steel, galvanized, stainless, and aluminum grating. Price factors, volume thresholds, and how to get accurate quotes.";
+
+const faqs = [
+  ["What is the FOB Anping price for standard steel grating in 2026?", "For carbon steel 25×5mm @ 30mm pitch, expect USD 10–14/m² FOB Tianjin (via Anping) for orders of 200–500m². Serrated adds 5–12%. Hot-dip galvanized: USD 13–18/m². These are 2026 reference prices — actual quotes depend on steel market, order volume, and factory tier."],
+  ["How does volume affect steel grating price?", "Anping factories typically break price at 100m², 300m², 500m², and 1,000m². Above 500m² you can negotiate 10–15% below list price. Below 100m² carries a small-order premium. Full 20ft container loads (typically 600–800m² of standard grating) get the best per-m² FOB pricing."],
+  ["Why does galvanized grating cost more than bare steel?", "Hot-dip galvanizing adds USD 2–5/m² over bare steel. This covers the galvanizing service, the zinc material (≥45μm coating), and additional handling. The premium is small relative to the 25–40 year lifespan extension galvanizing provides outdoors."],
+  ["How do I verify the price I'm quoted is competitive?", "Request FOB Tianjin quotes from 3+ Anping factories for an identical spec: bearing bar height × thickness, pitch, cross bar type, panel size, quantity, and finish. Prices within ±15% of each other are normal. Large outliers (low) may indicate spec substitution — ask for a mill certificate and inspection report."],
+];
+
+const priceTable = [
+  { spec: "20×3mm @ 30mm", type: "Plain bare steel", kgm2: "21.5", usd: "8–11" },
+  { spec: "25×5mm @ 30mm", type: "Plain bare steel", kgm2: "37.1", usd: "10–14" },
+  { spec: "25×5mm @ 30mm", type: "Plain hot-dip galvanized", kgm2: "38.6", usd: "13–18" },
+  { spec: "25×5mm @ 30mm", type: "Serrated hot-dip galvanized", kgm2: "39.5", usd: "14–19" },
+  { spec: "30×5mm @ 30mm", type: "Plain hot-dip galvanized", kgm2: "44.6", usd: "15–20" },
+  { spec: "25×5mm @ 30mm", type: "Stainless steel 304", kgm2: "37.5", usd: "35–55" },
+  { spec: "25×5mm @ 30mm", type: "Stainless steel 316L", kgm2: "37.5", usd: "45–70" },
+  { spec: "25×5mm @ 30mm", type: "Aluminum 6061-T6", kgm2: "12.7", usd: "28–42" },
+];
+
+const toolSchema = {
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: "2026-10-01",
+  dateModified: "2026-10-01",
+  inLanguage: "en",
+  url: "https://steelgratingcalculator.com/blog/steel-grating-price-per-m2/",
+  publisher: { "@type": "Organization", name: "SteelGratingCalculator", url: "https://steelgratingcalculator.com" },
+  mainEntityOfPage: "https://steelgratingcalculator.com/blog/steel-grating-price-per-m2/",
+};
+---
+<Base title={title} description={description} lang="en" ogType="article" {toolSchema}>
+  <article class="max-w-3xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-theme-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-theme-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="accent-text">Steel Grating Price Guide</span>
+    </nav>
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-xs font-mono accent-text uppercase tracking-wider">Pricing Guide</span>
+        <span class="text-xs text-theme-muted">· 8 min read</span>
+      </div>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mb-4">Steel Grating Price Per m² — 2026 FOB Anping</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">Reference FOB pricing for carbon steel, galvanized, stainless, and aluminum bar grating sourced from Anping, China. Includes the factors that move price up or down and how to benchmark your quotes.</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">Key Figures (2026)</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Plain galvanized 25×5mm @ 30mm:</strong> USD 13–18/m² FOB Tianjin</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Stainless 304:</strong> USD 35–55/m² for same spec</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Volume break:</strong> ≥500m² saves ~10–15% vs small orders</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> Full 20ft container ≈ 600–800m² of standard grating</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">2026 Price Reference Table</h2>
+        <p>All prices are FOB Tianjin (Anping origin), for orders of 300–500m², with standard lead time of 20–30 days ex-works. Prices exclude freight, insurance, and import duties.</p>
+        <div class="overflow-x-auto mt-4">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Spec</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Type / Finish</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">kg/m²</th>
+                <th class="text-right py-2 text-theme-muted font-medium">USD/m² FOB</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {priceTable.map(({ spec, type, kgm2, usd }) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{spec}</td>
+                  <td class="py-2.5 pr-4 text-sm">{type}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{kgm2}</td>
+                  <td class="py-2.5 text-right font-mono text-sm accent-text font-semibold">{usd}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">Reference prices. Actual quotes depend on steel market, specification details, and factory. Use our calculator to verify weight first, then request quotes with the exact spec.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">What Drives Price Up or Down</h2>
+        <div class="space-y-4 mt-3">
+          {[
+            { factor: "Bearing bar size", impact: "High", detail: "A 50×5mm bar uses twice the steel of 25×5mm. Heavier specs cost more per m² but often less per kg. Always compare both metrics." },
+            { factor: "Surface treatment", impact: "High", detail: "Bare steel → electro-galvanized → hot-dip galvanized → stainless 304 → stainless 316L. Each step significantly increases unit cost." },
+            { factor: "Order volume", impact: "High", detail: "Below 100m²: 10–20% small-order premium. 200–500m²: list price. 500m²+: 10–15% discount. Full container: best pricing." },
+            { factor: "Panel size", impact: "Medium", detail: "Non-standard panel sizes (e.g. 2,400×600mm) cost more than standard sizes. Standard sizes: 1,000×6,000mm, 1,200×6,000mm." },
+            { factor: "Serrated vs plain", impact: "Low–medium", detail: "Serrated adds 5–12% over plain for same spec. The notching operation is extra labour; zinc consumption is slightly higher." },
+            { factor: "Cross bar type", impact: "Low", detail: "Twisted square cross bar is the most common and cheapest. Round bar and flat bar cost slightly more. Rarely a major price driver." },
+            { factor: "Steel grade upgrade", impact: "Variable", detail: "Q235/A36 is standard. S355/A572 Gr50 may add 5–10% over standard grade. Confirm with factory before specifying high-strength grades." },
+          ].map(({ factor, impact, detail }) => (
+            <div class="card">
+              <div class="flex items-center gap-3 mb-1">
+                <span class="font-semibold text-theme-primary text-sm">{factor}</span>
+                <span class={`text-xs font-mono px-2 py-0.5 rounded ${impact === "High" ? "bg-amber-900/30 text-amber-400" : impact === "Medium" ? "bg-slate-700 text-theme-secondary" : "bg-theme-tertiary text-theme-muted"}`}>{impact} impact</span>
+              </div>
+              <p class="text-sm text-theme-secondary">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">How to Request a Competitive Quote</h2>
+        <p>Send a written RFQ with all of the following — factories cannot quote accurately without complete specs:</p>
+        <ol class="list-decimal pl-6 space-y-2 text-sm mt-3">
+          <li><strong class="text-theme-primary">Bearing bar dimensions:</strong> height × thickness in mm (e.g. 25×5mm)</li>
+          <li><strong class="text-theme-primary">Bearing bar pitch:</strong> centre-to-centre in mm (e.g. 30mm)</li>
+          <li><strong class="text-theme-primary">Cross bar type and pitch:</strong> e.g. ⌀6mm round @ 50mm</li>
+          <li><strong class="text-theme-primary">Surface treatment:</strong> bare, electro-galvanized, hot-dip galvanized (ISO 1461), or stainless grade</li>
+          <li><strong class="text-theme-primary">Panel size:</strong> width × length in mm, or ask for standard sizes</li>
+          <li><strong class="text-theme-primary">Quantity:</strong> total m², or number of panels</li>
+          <li><strong class="text-theme-primary">Port:</strong> FOB Tianjin, or CIF to destination port</li>
+          <li><strong class="text-theme-primary">Delivery time:</strong> required ex-works or arrival date</li>
+        </ol>
+        <p class="mt-3 text-sm">Use our <a href="/tools/steel-grating-weight-calculator/" class="accent-text underline">weight calculator</a> to calculate kg/m² before sending — this lets you verify that the factory's quote weight matches your spec, catching spec substitutions early.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Typical Container Load</h2>
+        <p>A 20ft GP container can hold approximately:</p>
+        <ul class="list-disc pl-6 space-y-1 text-sm mt-2">
+          <li><strong class="text-theme-primary">25×5mm @ 30mm plain:</strong> ~600–700m² (≈22 MT)</li>
+          <li><strong class="text-theme-primary">30×5mm @ 30mm galvanized:</strong> ~500–600m² (≈22 MT)</li>
+          <li><strong class="text-theme-primary">Stainless grating:</strong> limited by weight (7.9 vs 7.85 g/cm³ — minimal difference)</li>
+          <li><strong class="text-theme-primary">Aluminum grating:</strong> volume-limited; may fit 1,500m²+ in a 20ft container</li>
+        </ul>
+        <p class="mt-2 text-sm">Use the <a href="/tools/container-loading-calculator/" class="accent-text underline">container loading calculator</a> to plan your shipment. Maximising container utilisation is the single biggest lever for reducing per-m² landed cost.</p>
+      </section>
+
+    </div>
+
+    <FaqJsonLd items={faqs.map(([q, a]) => ({ question: q, answer: a }))} inLanguage="en" />
+    <div class="mt-10 pt-8 border-t border-theme">
+      <h2 class="text-xl font-semibold text-theme-primary mb-5">FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map(([q, a]) => (
+          <details class="card group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span class="font-medium text-theme-primary">{q}</span>
+              <svg class="w-5 h-5 text-theme-muted shrink-0 ml-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-theme-secondary leading-relaxed">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-2 gap-4">
+        <a href="/blog/plain-vs-serrated-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Selection Guide</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Plain vs Serrated: When Do You Need Anti-Slip?</h3>
+        </a>
+        <a href="/tools/steel-grating-weight-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Free Tool</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Steel Grating Weight Calculator</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">Get FOB Anping quotes for your specification</p>
+      <p class="text-sm text-theme-muted mb-4">Anping factories respond with itemised price breakdowns within 24 hours.</p>
+      <a href="/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">Request a Quote →</a>
+    </div>
+
+  </article>
+</Base>

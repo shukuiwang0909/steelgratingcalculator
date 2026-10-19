@@ -1,0 +1,206 @@
+---
+import Base from "../../layouts/Base.astro";
+import FaqJsonLd from "../../components/FaqJsonLd.astro";
+
+const title = "Steel Grating vs Checker Plate vs Expanded Metal: Which to Choose?";
+const description = "Steel grating, checker plate, and expanded metal compared across load capacity, weight, ventilation, anti-slip, cost, and maintenance. A practical selection guide for industrial flooring and walkways.";
+
+const faqs = [
+  ["What is the main difference between steel grating and checker plate?", "Steel grating is an open mesh of bearing bars — it allows drainage, ventilation, and light to pass through, and weighs significantly less per m² for a given load capacity. Checker plate (tread plate) is a solid steel sheet with raised diamond or tear-drop pattern on one surface. Checker plate is heavier, does not drain, but provides a fully solid walking surface and is easier to clean."],
+  ["When should I use expanded metal instead of grating or checker plate?", "Expanded metal is the lightest of the three and costs less per m² for light-duty use. It is ideal for light guards, screening, infill panels, and non-structural walkways. It has lower load capacity per weight than open bar grating and is not used where structural platforms or high-traffic floor loading is required."],
+  ["Which has the best anti-slip performance — grating, checker plate, or expanded metal?", "Serrated steel grating has the best anti-slip performance of the three, especially in wet or oily conditions. The deep serrations (1.5 mm) cut through liquids. Checker plate anti-slip depends heavily on the pattern — raised diamonds wear flat over time. Expanded metal provides natural anti-slip due to the strand edges, but performance is intermediate. For critical safety applications (ramps, stairs, oily floors), serrated grating is the first choice."],
+  ["Is steel grating cheaper than checker plate?", "For equal load capacity, open bar grating is typically 20–35% lighter than checker plate, which translates directly to lower material cost. However, checker plate is simpler to fabricate and cut — less labour cost per panel. For large floor areas, grating is usually more cost-effective. For small cut-to-fit infill areas, checker plate may save time. Compare by total installed cost, not just material price per m²."],
+];
+
+const toolSchema = {
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: "2026-10-10",
+  dateModified: "2026-10-10",
+  inLanguage: "en",
+  url: "https://steelgratingcalculator.com/blog/steel-grating-vs-checker-plate-expanded-metal/",
+  publisher: { "@type": "Organization", name: "SteelGratingCalculator", url: "https://steelgratingcalculator.com" },
+  mainEntityOfPage: "https://steelgratingcalculator.com/blog/steel-grating-vs-checker-plate-expanded-metal/",
+};
+
+const comparison = [
+  { attr: "Weight (typical, kg/m²)", grating: "18–45", checker: "28–62", expanded: "3–18" },
+  { attr: "Load capacity", grating: "Class I–IV (BS 4592)", checker: "High (solid)", expanded: "Light–medium only" },
+  { attr: "Drainage / ventilation", grating: "Excellent (open)", checker: "None (solid)", expanded: "Good (open)" },
+  { attr: "Anti-slip (standard)", grating: "Good (plain) / Excellent (serrated)", checker: "Good (new) / Fair (worn)", expanded: "Good (strand edges)" },
+  { attr: "Light transmission", grating: "High (~80% open area)", checker: "None", expanded: "Medium (50–60%)" },
+  { attr: "Cost (material, relative)", grating: "Medium", checker: "Medium–high", expanded: "Low" },
+  { attr: "Ease of cutting on-site", grating: "Moderate (angle grinder)", checker: "Easy (plasma/shear)", expanded: "Easy (angle grinder)" },
+  { attr: "Fabrication lead time", grating: "Longer (welded assembly)", checker: "Shorter (sheet stock)", expanded: "Shorter (sheet stock)" },
+  { attr: "Typical span (simply supported)", grating: "Up to 2,100 mm", checker: "Up to 1,500 mm", expanded: "Up to 800 mm" },
+  { attr: "Maintenance (debris)", grating: "Self-cleaning via openings", checker: "Accumulates water/debris", expanded: "Accumulates some debris" },
+];
+---
+<Base title={title} description={description} lang="en" ogType="article" {toolSchema}>
+  <article class="max-w-3xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-theme-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/blog/" class="hover:text-theme-primary transition-colors">Blog</a>
+      <span>/</span>
+      <span class="accent-text">Grating vs Checker vs Expanded</span>
+    </nav>
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-xs font-mono accent-text uppercase tracking-wider">Comparison Guide</span>
+        <span class="text-xs text-theme-muted">· 7 min read</span>
+      </div>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mb-4">Steel Grating vs Checker Plate vs Expanded Metal</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">Three common industrial flooring and walkway materials — each with different trade-offs in weight, load, cost, drainage, and anti-slip. Here is a direct, no-fluff comparison.</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">Summary</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Steel grating:</strong> best for structural walkways, drainage, heavy loads, long spans</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Checker plate:</strong> best where a solid, easy-to-clean surface is required</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">Expanded metal:</strong> best for light guards, screening, non-structural infill</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> For outdoor/wet walkways: always choose serrated grating over checker plate</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Side-by-Side Comparison</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Attribute</th>
+                <th class="text-center py-2 pr-4 text-theme-muted font-medium">Bar Grating</th>
+                <th class="text-center py-2 pr-4 text-theme-muted font-medium">Checker Plate</th>
+                <th class="text-center py-2 text-theme-muted font-medium">Expanded Metal</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {comparison.map(({ attr, grating, checker, expanded }) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm text-theme-primary">{attr}</td>
+                  <td class="py-2.5 pr-4 text-center text-sm">{grating}</td>
+                  <td class="py-2.5 pr-4 text-center text-sm">{checker}</td>
+                  <td class="py-2.5 text-center text-sm">{expanded}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">When to Choose Bar Grating</h2>
+        <p class="text-sm">Steel grating wins when:</p>
+        <ul class="list-disc pl-6 space-y-1 text-sm mt-2">
+          <li>Drainage is required — process areas, offshore decks, oil and gas platforms</li>
+          <li>Weight is critical — elevated structures, mezzanines, mobile equipment</li>
+          <li>Long spans needed (1,200–2,100 mm without additional support)</li>
+          <li>Anti-slip is a safety requirement (specify serrated)</li>
+          <li>Ventilation under the floor is needed (electrical rooms, heat-generating equipment)</li>
+          <li>BS 4592 or similar structural standard must be met</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">When to Choose Checker Plate</h2>
+        <p class="text-sm">Checker plate wins when:</p>
+        <ul class="list-disc pl-6 space-y-1 text-sm mt-2">
+          <li>A fully solid surface is required — small parts cannot fall through</li>
+          <li>Easy cleaning matters — food processing, pharmaceutical, cleanroom areas</li>
+          <li>Aesthetic appearance is important — truck bodies, vehicle floors, decorative use</li>
+          <li>Simple cut-to-size fabrication on-site is needed</li>
+          <li>Low structural span (&lt;1,000 mm) where weight advantage of grating is less decisive</li>
+        </ul>
+        <p class="text-sm mt-2 text-theme-muted">Note: checker plate in wet industrial areas has reduced anti-slip over time as the raised pattern wears flat. Serrated grating maintains anti-slip performance throughout its service life.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">When to Choose Expanded Metal</h2>
+        <p class="text-sm">Expanded metal wins when:</p>
+        <ul class="list-disc pl-6 space-y-1 text-sm mt-2">
+          <li>The application is non-structural: guards, infill panels, security screens, HVAC grilles</li>
+          <li>Cost is the primary driver and loads are light</li>
+          <li>A continuous sheet with openings is required (cannot achieve with grating)</li>
+          <li>Light weight is critical (e.g. trailer bodies, lightweight enclosures)</li>
+        </ul>
+        <p class="text-sm mt-2 text-theme-muted">Expanded metal is not suitable for structural platforms under BS 4592 or equivalent standards. Its load capacity and span are significantly lower than bar grating for the same weight.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Cost Comparison</h2>
+        <p class="text-sm">Approximate FOB Anping pricing for equivalent coverage (300m² order, 2026):</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Product</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Spec</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">kg/m²</th>
+                <th class="text-right py-2 text-theme-muted font-medium">USD/m² FOB</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["Bar grating (plain)", "25×5mm @ 30mm, galvanized", "38.6", "13–18"],
+                ["Checker plate", "5mm thick, galvanized", "43.5", "18–25"],
+                ["Expanded metal (flattened)", "4mm strand, 60×30mm opening", "8.5", "6–9"],
+              ].map(([prod, spec, kgm, usd]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm text-theme-primary">{prod}</td>
+                  <td class="py-2.5 pr-4 text-sm text-theme-muted">{spec}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{kgm}</td>
+                  <td class="py-2.5 text-right font-mono text-sm accent-text font-semibold">{usd}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">Reference prices only. Actual quotes depend on order volume, steel market, and finish.</p>
+      </section>
+
+    </div>
+
+    <FaqJsonLd items={faqs.map(([q, a]) => ({ question: q, answer: a }))} inLanguage="en" />
+    <div class="mt-10 pt-8 border-t border-theme">
+      <h2 class="text-xl font-semibold text-theme-primary mb-5">FAQs</h2>
+      <div class="space-y-3">
+        {faqs.map(([q, a]) => (
+          <details class="card group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span class="font-medium text-theme-primary">{q}</span>
+              <svg class="w-5 h-5 text-theme-muted shrink-0 ml-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-theme-secondary leading-relaxed">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-2 gap-4">
+        <a href="/blog/plain-vs-serrated-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Selection Guide</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Plain vs Serrated: When Do You Need Anti-Slip?</h3>
+        </a>
+        <a href="/tools/steel-grating-weight-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Free Tool</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1 leading-snug">Steel Grating Weight Calculator</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">Ready to source industrial flooring?</p>
+      <p class="text-sm text-theme-muted mb-4">Get FOB Anping quotations for steel grating, checker plate, or expanded metal from verified factories.</p>
+      <a href="/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">Request a Quote →</a>
+    </div>
+
+  </article>
+</Base>

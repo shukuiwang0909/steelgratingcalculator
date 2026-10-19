@@ -1,0 +1,121 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "食品加工与制药钢格栅 — HACCP合规选型 | SteelGratingCalculator";
+const description = "食品加工和制药厂钢格栅HACCP合规选型指南：316L不锈钢规格、电解抛光要求、清洁设计原则及安平采购价格。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/applications/" class="hover:text-theme-primary transition-colors">应用场景</a>
+      <span>/</span>
+      <span class="accent-text">食品加工与制药</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">卫生要求</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">食品加工与制药钢格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">食品和医药生产环境对地板材料有HACCP卫生合规要求：必须使用不锈钢材质（不得使用镀锌碳钢），防滑设计，易于彻底清洗。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">HACCP合规要点</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">禁止：</strong>镀锌钢格栅（锌离子污染食品风险）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">材质：</strong>不锈钢304（无氯区）/ 316L（含氯消毒剂区域）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">表面粗糙度：</strong>清洁面Ra ≤ 0.8μm（建议电解抛光）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">防滑：</strong>防滑齿型（湿区），符合GMP地面防滑要求</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">材质选择</h2>
+        <div class="space-y-3 mt-3">
+          {[
+            { grade: "SS 304（1.4301）", when: "不含氯化物的食品加工区、制药洁净室", note: "普通食品加工首选，成本低于316L约20%。不耐次氯酸钠消毒剂。" },
+            { grade: "SS 316L（1.4404）", when: "含氯消毒剂区域、海鲜加工、乳制品设施", note: "含2–3%钼，耐氯化物腐蚀。HACCP高风险区域和制药GMP区域的行业标准。" },
+            { grade: "SS 316L + 电解抛光", when: "制药无菌生产区、高卫生要求食品接触区域", note: "电解抛光去除表面微观凸起，Ra可达≤0.4μm，彻底清洗效果最佳。" },
+          ].map(({ grade, when, note }) => (
+            <div class="card">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-sm accent-text">{grade}</span>
+              </div>
+              <p class="text-xs text-theme-muted mb-1">适用：{when}</p>
+              <p class="text-sm text-theme-secondary">{note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">食品加工区清洁设计原则</h2>
+        <ul class="list-disc pl-6 space-y-2 text-sm mt-2">
+          <li>格栅下方留足清洁空间（推荐≥100mm）以便冲洗</li>
+          <li>避免水平积液：格栅面坡向排水口（坡度≥1%）</li>
+          <li>连接部位：优先焊接，避免螺栓连接积垢</li>
+          <li>焊缝处理：磨平后电解抛光，消除微生物附着点</li>
+          <li>开孔率推荐：走道区域≥55%，以利排水和冲洗</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">推荐规格</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">应用区域</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">推荐规格</th>
+                <th class="text-left py-2 text-theme-muted font-medium">表面处理</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["食品加工湿区走道", "25×5mm @ 30mm防滑", "SS 316L，No.4拉丝"],
+                ["冷冻食品区", "25×5mm @ 25mm防滑", "SS 316L，No.4拉丝"],
+                ["制药洁净区", "25×5mm @ 30mm防滑", "SS 316L，电解抛光"],
+                ["食品厂排水沟盖", "20×3mm @ 25mm", "SS 316L，No.4拉丝"],
+              ].map(([zone, spec, fin]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm text-theme-primary">{zone}</td>
+                  <td class="py-2.5 pr-4 font-mono text-sm">{spec}</td>
+                  <td class="py-2.5 text-sm text-theme-muted">{fin}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/stainless-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">推荐产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">不锈钢格栅（304/316L）</h3>
+        </a>
+        <a href="/zh/products/serrated-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">推荐产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">防滑齿型格栅</h3>
+        </a>
+        <a href="/zh/inquiry/?application=food-processing" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">食品/制药格栅询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取食品/制药不锈钢格栅报价</p>
+      <p class="text-sm text-theme-muted mb-4">注明使用区域、HACCP要求和表面处理标准，获取符合GMP的报价方案。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

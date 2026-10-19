@@ -1,0 +1,114 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "石油化工平台钢格栅 — NORSOK合规选型指南 | SteelGratingCalculator";
+const description = "海上平台和炼油装置钢格栅选型指南：NORSOK M-001要求、腐蚀区域划分、热镀锌厚度标准和不锈钢飞溅区方案。安平FOB采购指引。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/applications/" class="hover:text-theme-primary transition-colors">应用场景</a>
+      <span>/</span>
+      <span class="accent-text">石油化工平台</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">高要求环境</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">石油化工平台钢格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">海上平台、炼油装置和储罐区对格栅有最严格的防腐和防滑要求。NORSOK M-001强制防滑，高盐雾环境需加厚镀锌，飞溅区需双相不锈钢。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">NORSOK M-001 强制要求</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">防滑：</strong>所有走道和踏步必须使用防滑齿型格栅</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">大气区镀锌：</strong>ISO 1461，最低平均85μm</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">飞溅区：</strong>镀锌碳钢不可接受，需双相钢（PREN≥40）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> 材质证书：EN 10204 3.1型材质证书必须提供</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">腐蚀区域与材质对应</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">区域</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">典型位置</th>
+                <th class="text-left py-2 text-theme-muted font-medium">格栅要求</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["大气区（外部）", "上部甲板走道、设备平台", "碳钢S235JR + 热镀锌≥85μm + 防滑齿型"],
+                ["大气区（内部遮蔽）", "遮蔽下方平台、设备室", "碳钢 + 热镀锌55μm + 防滑齿型"],
+                ["飞溅区", "潮间带和波浪作用区域", "双相钢1.4462（PREN≥34）或超双相1.4410"],
+                ["工艺区（有泄漏风险）", "储罐区、压缩机平台周边", "防滑齿型 + 根据介质选材质"],
+              ].map(([zone, loc, req]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm font-semibold text-theme-primary">{zone}</td>
+                  <td class="py-2.5 pr-4 text-sm">{loc}</td>
+                  <td class="py-2.5 text-sm">{req}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">推荐规格（大气区标准走道）</h2>
+        <div class="card card-accent mt-3 space-y-2 text-sm">
+          <p><span class="font-semibold text-theme-primary">基材：</span>碳钢 S235JR，符合 EN 10025-2（3.1型材质证书）</p>
+          <p><span class="font-semibold text-theme-primary">承重扁钢：</span>25×5mm 防滑齿型，间距30mm</p>
+          <p><span class="font-semibold text-theme-primary">横杆：</span>⌀6mm圆钢，间距50mm</p>
+          <p><span class="font-semibold text-theme-primary">表面处理：</span>热镀锌 ISO 1461，局部≥55μm，平均≥85μm</p>
+          <p><span class="font-semibold text-theme-primary">荷载等级：</span>BS 4592 Class II（5.0 kN/m²）最低</p>
+          <p><span class="font-semibold text-theme-primary">第三方检验：</span>装船前DNV/BV驻厂检验（买方安排）</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">采购注意事项</h2>
+        <ul class="list-decimal pl-6 space-y-2 text-sm mt-2">
+          <li>明确要求 <strong class="text-theme-primary">EN 10204 3.1型材质证书</strong>（非3.2型）——安平部分工厂只有2.2型，需提前确认</li>
+          <li>镀锌85μm需专门说明——标准报价通常是55μm，加厚需额外成本</li>
+          <li>飞溅区双相钢价格约为镀锌碳钢的3–5倍，确认区域分类后再决策</li>
+          <li>第三方检验费用（约USD 800–1,500/次）由买方承担，需在预算中考虑</li>
+          <li>要求提供镀锌厚度检测记录（每批次）</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/stainless-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">飞溅区方案</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">不锈钢格栅（双相/超双相）</h3>
+        </a>
+        <a href="/zh/products/galvanized-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">大气区方案</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">热镀锌格栅（ISO 1461）</h3>
+        </a>
+        <a href="/zh/inquiry/?application=offshore" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">海工格栅项目询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">海工项目格栅专项询价</p>
+      <p class="text-sm text-theme-muted mb-4">注明腐蚀区域、NORSOK等级要求和第三方检验机构，获取合规FOB报价。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>

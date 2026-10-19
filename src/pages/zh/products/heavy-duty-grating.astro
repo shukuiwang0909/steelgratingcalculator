@@ -1,0 +1,143 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const title = "重型钢格栅 — 大跨距大荷载规格参数 | SteelGratingCalculator";
+const description = "重型钢格栅（50–75mm高承重扁钢）完整规格：跨距能力、承载等级、重量参数及FOB安平采购价格。停车场、港口装卸区和采矿设施的标准选择。";
+---
+<Base title={title} description={description} lang="zh">
+  <article class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/zh/" class="hover:text-theme-primary transition-colors">首页</a>
+      <span>/</span>
+      <a href="/zh/products/" class="hover:text-theme-primary transition-colors">产品目录</a>
+      <span>/</span>
+      <span class="accent-text">重型钢格栅</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="text-xs font-mono accent-text uppercase tracking-wider">大跨距重荷载</span>
+      <h1 class="text-4xl font-semibold text-theme-primary leading-tight mt-2 mb-4">重型钢格栅</h1>
+      <p class="text-lg text-theme-secondary leading-relaxed">采用50–75mm高承重扁钢制造，适用于大跨距（可达2,400mm）和重型车辆荷载场合。停车场格栅、港口装卸区和采矿设施的标准产品。</p>
+    </div>
+
+    <div class="mb-8 p-5 bg-theme-card border border-accent rounded-xl">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-3">关键技术指标</p>
+      <ul class="space-y-2 text-sm text-theme-secondary">
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">承重扁钢高度：</strong>50 / 65 / 75mm（最大截面75×8mm）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">最大跨距：</strong>75mm扁钢可达2,400mm简支跨度</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> <strong class="text-theme-primary">荷载等级：</strong>BS 4592 Class III–IV（7.5 kN/m²及车辆荷载）</li>
+        <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> 可选防滑齿型；表面处理：热镀锌标准</li>
+      </ul>
+    </div>
+
+    <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">重型规格参数表</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">承重扁钢</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">间距（mm）</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">kg/m²（裸钢）</th>
+                <th class="text-right py-2 text-theme-muted font-medium">最大跨距（mm）</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["50×5mm", "30", "74.4", "1,800"],
+                ["50×5mm", "25", "89.3", "1,800"],
+                ["65×5mm", "30", "96.7", "2,100"],
+                ["65×6mm", "30", "116.0", "2,100"],
+                ["75×5mm", "30", "111.6", "2,400"],
+                ["75×8mm", "30", "178.6", "2,400"],
+              ].map(([bb, pitch, kg, span]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono text-sm text-theme-primary">{bb}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm">{pitch}</td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-sm accent-text">{kg}</td>
+                  <td class="py-2.5 text-right font-mono text-sm">{span}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">最大跨距为BS 4592 Class III（7.5 kN/m²）简支条件下，挠度≤跨距/200。车辆荷载需另行计算。</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">典型应用场景</h2>
+        <ul class="grid md:grid-cols-2 gap-2 mt-3 text-sm">
+          {[
+            "地下停车场格栅楼板", "港口和码头装卸区",
+            "矿山设施和选矿厂", "重型叉车通道",
+            "钢铁和冶金厂出铁区", "大跨度设备基础格栅",
+            "电厂煤斗格栅", "化工厂重型操作平台",
+          ].map(app => (
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full accent-bg shrink-0"></span>
+              <span class="text-theme-secondary">{app}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">与标准规格的区别</h2>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">参数</th>
+                <th class="text-center py-2 pr-4 text-theme-muted font-medium">标准格栅（25×5mm）</th>
+                <th class="text-center py-2 text-theme-muted font-medium">重型格栅（65×5mm）</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {[
+                ["重量（kg/m²）", "37.1", "96.7"],
+                ["最大跨距（Class II）", "1,200mm", "—"],
+                ["最大跨距（Class III）", "—", "2,100mm"],
+                ["适用BS 4592等级", "Class I–II", "Class III–IV"],
+                ["适用场景", "走道/平台", "车辆荷载/大跨距"],
+              ].map(([param, std, heavy]) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 text-sm text-theme-primary">{param}</td>
+                  <td class="py-2.5 pr-4 text-center text-sm">{std}</td>
+                  <td class="py-2.5 text-center text-sm accent-text font-semibold">{heavy}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-theme">
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/zh/products/plain-steel-grating/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">相关产品</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">标准钢格栅（轻型）</h3>
+        </a>
+        <a href="/zh/tools/bar-grating-load-capacity-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">计算工具</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">承载能力计算器</h3>
+        </a>
+        <a href="/zh/inquiry/?product=heavy-duty-grating" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">立即询价</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">发送重型格栅询价</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 p-6 bg-theme-card border border-theme rounded-xl text-center">
+      <p class="font-semibold text-theme-primary mb-2">获取重型钢格栅 FOB 安平报价</p>
+      <p class="text-sm text-theme-muted mb-4">提交规格、跨距要求和数量，工厂24小时内报价并提供承载验算。</p>
+      <a href="/zh/inquiry/" class="inline-block px-8 py-3 accent-bg font-semibold rounded-lg hover:opacity-90 transition on-accent">发送询价 →</a>
+    </div>
+
+  </article>
+</Base>
