@@ -71,6 +71,7 @@ const RESERVED_EVENT_NAMES = new Set([
   "checkout_completed",
   "purchase",
   "refund",
+  "paid_task",
 ]);
 
 /** Event name shape from the shipsite_events contract. */
@@ -83,6 +84,18 @@ function eventId() {
   let hex = "";
   for (const b of bytes) hex += b.toString(16).padStart(2, "0");
   return "evt_" + hex;
+}
+
+/** Paths never carry query strings or fragments; keep the plain page path. */
+function pathToText(path) {
+  if (typeof path !== "string") return null;
+  const clean = path.split("?")[0].split("#")[0];
+  return clean.startsWith("/") ? clean.slice(0, 200) : null;
+}
+
+/** Visit ids are 16 lowercase hex characters, empty in aggregate mode. */
+function visitIdToText(sid) {
+  return typeof sid === "string" && /^[0-9a-f]{16}$/.test(sid) ? sid : "";
 }
 
 /** Normalise props to a JSON object text (a few short values, never anything else). */
@@ -140,10 +153,10 @@ async function handleSiteEvent(request, env) {
   const row = {
     id: eventId(),
     name,
-    path: typeof body.path === "string" ? body.path.slice(0, 2048) : null,
+    path: pathToText(body.path),
     props: propsToText(body.props),
     occurred_at: new Date().toISOString(),
-    sid: typeof body.sid === "string" ? body.sid.slice(0, 64) : "",
+    sid: visitIdToText(body.sid),
   };
 
   // The D1 binding is declared as DB in wrangler.toml; never drop it.
