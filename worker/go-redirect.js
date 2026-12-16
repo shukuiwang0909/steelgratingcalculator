@@ -62,9 +62,115 @@ async function trackClick(env, key, request) {
   );
 }
 
+/**
+ * Shipsite event names only the Worker's own code may write.
+ * POST /api/_site/events refuses them so a payment a browser claims is never stored.
+ */
+const RESERVED_EVENT_NAMES = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "purchase",
+  "refund",
+]);
+
+/** Event name shape from the shipsite_events contract. */
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+
+/** "evt_" + 16 lowercase hex characters. */
+function eventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const b of bytes) hex += b.toString(16).padStart(2, "0");
+  return "evt_" + hex;
+}
+
+/** Normalise props to a JSON object text (a few short values, never anything else). */
+function propsToText(props) {
+  if (props && typeof props === "object" && !Array.isArray(props)) {
+    try {
+      return JSON.stringify(props);
+    } catch {
+      return "{}";
+    }
+  }
+  if (typeof props === "string") {
+    try {
+      const parsed = JSON.parse(props);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        return JSON.stringify(parsed);
+      }
+    } catch {
+      /* fall through */
+    }
+  }
+  return "{}";
+}
+
+/**
+ * Shipsite measurement ingest: POST /api/_site/events -> shipsite_events.
+ *
+ * Add-only: no deletion, cleanup or 90-day retention runs here. Retention
+ * deletion needs explicit owner authorization and is never a side effect of
+ * an event insert.
+ */
+async function handleSiteEvent(request, env) {
+  if (request.method !== "POST") {
+    return new Response(null, {
+      status: 405,
+      headers: { Allow: "POST" },
+    });
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response("Bad request", { status: 400 });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return new Response("Bad request", { status: 400 });
+  }
+
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name) || RESERVED_EVENT_NAMES.has(name)) {
+    return new Response("Bad request", { status: 400 });
+  }
+
+  const row = {
+    id: eventId(),
+    name,
+    path: typeof body.path === "string" ? body.path.slice(0, 2048) : null,
+    props: propsToText(body.props),
+    occurred_at: new Date().toISOString(),
+    sid: typeof body.sid === "string" ? body.sid.slice(0, 64) : "",
+  };
+
+  // The D1 binding is declared as DB in wrangler.toml; never drop it.
+  if (env && env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+      )
+        .bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid)
+        .run();
+    } catch {
+      // Measurement must never break a page: accept the event and move on.
+    }
+  }
+
+  return new Response(null, { status: 204 });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Shipsite measurement: answered by the Worker before any static asset
+    // handling, so the host no longer answers 405 to the POST.
+    if (url.pathname === "/api/_site/events") {
+      return handleSiteEvent(request, env);
+    }
 
     // Support both /go/<key> and /go/?to=<key>
     let key = url.searchParams.get("to");
