@@ -5,7 +5,13 @@ const RESERVED_EVENTS = new Set([
   "refund",
   "checkout_started",
   "checkout_completed",
+  "paid_task",
+  "checkout_error",
 ]);
+
+const SID_STORAGE_KEY = "shipsite_events_sid";
+const SID_TIME_KEY = "shipsite_events_sid_at";
+const SID_MAX_AGE_MS = 30 * 60 * 1000;
 
 let initialized = false;
 let pageViewSent = false;
@@ -13,6 +19,37 @@ let pageViewSent = false;
 function currentPath(): string {
   if (typeof location === "undefined") return "/";
   return location.pathname || "/";
+}
+
+function randomHex16(): string {
+  try {
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    let out = "";
+    for (let i = 0; i < 16; i += 1) out += Math.floor(Math.random() * 16).toString(16);
+    return out;
+  }
+}
+
+function getSessionId(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    const now = Date.now();
+    const stored = sessionStorage.getItem(SID_STORAGE_KEY) || "";
+    const storedAt = Number(sessionStorage.getItem(SID_TIME_KEY) || "0");
+    if (/^[0-9a-f]{16}$/.test(stored) && now - storedAt <= SID_MAX_AGE_MS) {
+      sessionStorage.setItem(SID_TIME_KEY, String(now));
+      return stored;
+    }
+    const fresh = randomHex16();
+    sessionStorage.setItem(SID_STORAGE_KEY, fresh);
+    sessionStorage.setItem(SID_TIME_KEY, String(now));
+    return fresh;
+  } catch {
+    return "";
+  }
 }
 
 function normalizePath(path: unknown): string {
@@ -57,11 +94,16 @@ export function trackEvent(
     if (typeof window === "undefined") return;
     if (typeof name !== "string" || !EVENT_NAME_RE.test(name) || RESERVED_EVENTS.has(name)) return;
 
+    if (name === "page_view") {
+      if (pageViewSent) return;
+      pageViewSent = true;
+    }
+
     const body = JSON.stringify({
       name,
       path: normalizePath(path),
       props: cleanProps(props),
-      sid: "",
+      sid: getSessionId(),
     });
 
     const request = fetch(ENDPOINT, {
@@ -103,8 +145,11 @@ function pageViewProps(): Record<string, unknown> {
       props.entrance = true;
       if (referrerHost) props.referrer = referrerHost;
       try {
-        const utmSource = new URLSearchParams(location.search).get("utm_source");
-        if (utmSource) props.utm_source = utmSource.slice(0, 80);
+        const params = new URLSearchParams(location.search);
+        for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+          const value = params.get(key);
+          if (value) props[key] = value.slice(0, 80);
+        }
       } catch {
         // Ignore malformed query strings.
       }
@@ -132,7 +177,14 @@ function parseFormProps(form: HTMLFormElement): Record<string, unknown> {
 function handleSubmit(event: Event): void {
   const target = event.target;
   if (!(target instanceof HTMLFormElement)) return;
-  const name = target.getAttribute("data-site-event");
+  let name = target.getAttribute("data-site-event");
+  if (
+    !name &&
+    (target.getAttribute("name") === "inquiry" ||
+      (target.getAttribute("action") || "").includes("formspree"))
+  ) {
+    name = "inquiry_submit";
+  }
   if (!name) return;
   trackEvent(name, currentPath(), parseFormProps(target));
 }
@@ -158,17 +210,80 @@ function handleClick(event: Event): void {
   trackEvent("export", currentPath(), {});
 }
 
+let toolStarted = false;
+let toolCompleted = false;
+let lastToolResult = "";
+
+function toolResultSignature(): string {
+  if (typeof document === "undefined") return "";
+  const nodes = document.querySelectorAll(
+    'main [id*="result" i], main [id*="output" i], main [id^="out" i]',
+  );
+  if (!nodes.length) return "";
+  return Array.from(nodes)
+    .map((node) => (node.textContent || "").trim())
+    .join("|")
+    .slice(0, 200);
+}
+
+function isToolPage(): boolean {
+  const path = currentPath();
+  return path.startsWith("/tools/") || path.startsWith("/zh/tools/");
+}
+
+function setupToolTracking(): void {
+  if (!isToolPage()) return;
+  lastToolResult = toolResultSignature();
+
+  let resultTimer: number | undefined;
+  const checkResult = (): void => {
+    resultTimer = undefined;
+    if (!toolStarted || toolCompleted) return;
+    const signature = toolResultSignature();
+    if (!signature || signature === lastToolResult) return;
+    if (/^[\s|—-]*$/.test(signature)) return;
+    if (signature.indexOf("Fill in the form") === 0) return;
+    lastToolResult = signature;
+    toolCompleted = true;
+    trackEvent("task_complete", currentPath(), {});
+  };
+
+  const onInteraction = (event: Event): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (!target.closest("main")) return;
+    const control = target.closest("input, select, textarea");
+    if (!control) return;
+    if (!toolStarted) {
+      toolStarted = true;
+      trackEvent("task_start", currentPath(), {});
+    }
+    if (toolCompleted) return;
+    if (typeof resultTimer === "number") window.clearTimeout(resultTimer);
+    resultTimer = window.setTimeout(checkResult, 0);
+  };
+
+  document.addEventListener("input", onInteraction, true);
+  document.addEventListener("change", onInteraction, true);
+}
+
 export function initSiteEvents(): void {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (initialized) return;
   initialized = true;
 
-  if (!pageViewSent) {
-    pageViewSent = true;
-    trackEvent("page_view", currentPath(), pageViewProps());
-  }
+  trackEvent("page_view", currentPath(), pageViewProps());
 
   document.addEventListener("submit", handleSubmit, true);
   document.addEventListener("click", handleClick, true);
   window.addEventListener("shipsite:event", handleSiteEvent as EventListener);
+  setupToolTracking();
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => initSiteEvents(), { once: true });
+  } else {
+    initSiteEvents();
+  }
 }

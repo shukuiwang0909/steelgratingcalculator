@@ -1,17 +1,9 @@
 const env = (import.meta.env ?? {}) as Record<string, string | boolean | undefined>;
 
-const buildEnv =
-  env.PUBLIC_BUILD_ENV !== undefined
-    ? env.PUBLIC_BUILD_ENV
-    : env.NEXT_PUBLIC_BUILD_ENV;
-
 /**
- * Production-only gate for measurement tags.
- * When PUBLIC_BUILD_ENV / NEXT_PUBLIC_BUILD_ENV is defined it must be exactly
- * "production"; otherwise fall back to Astro/Vite's build-time PROD flag.
+ * Production-only gate for measurement tags: Astro/Vite's build-time PROD flag.
  */
-export const isProductionBuild =
-  buildEnv !== undefined ? buildEnv === "production" : Boolean(env.PROD);
+export const isProductionBuild = Boolean(env.PROD);
 
 export interface AnalyticsTagsConfig {
   ga4?: string;
