@@ -1,0 +1,111 @@
+---
+// Renders no markup. The bundled module below mounts the site event reporter
+// and, in production builds, the configured analytics tags.
+---
+<script>
+  import { siteConfig, isProductionBuild } from "../config/site";
+  import { initSiteEvents } from "../scripts/site-events";
+
+  interface AnalyticsWindow extends Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+  }
+
+  type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+
+  const w = window as unknown as AnalyticsWindow;
+
+  function ensureDataLayer(): unknown[] {
+    w.dataLayer = w.dataLayer || [];
+    return w.dataLayer;
+  }
+
+  function appendVendorScript(
+    id: string,
+    src: string,
+    attrs: Record<string, string> = {},
+    mode: "async" | "defer" = "async",
+  ): void {
+    if (document.querySelector(`script[data-shipsite-analytics="${id}"]`)) return;
+    const script = document.createElement("script");
+    script.src = src;
+    if (mode === "defer") {
+      script.async = false;
+      script.defer = true;
+    } else {
+      script.async = true;
+    }
+    script.setAttribute("data-shipsite-analytics", id);
+    for (const [name, value] of Object.entries(attrs)) {
+      script.setAttribute(name, value);
+    }
+    document.head.appendChild(script);
+  }
+
+  function loadAnalyticsTags(): void {
+    const tags = siteConfig?.analyticsTags;
+    if (!tags) return;
+
+    if (tags.ga4) {
+      const dataLayer = ensureDataLayer();
+      w.gtag = function () {
+        dataLayer.push(arguments);
+      };
+      w.gtag("js", new Date());
+      w.gtag("config", tags.ga4);
+      appendVendorScript(
+        "ga4",
+        `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`,
+      );
+    }
+
+    if (tags.gtm) {
+      ensureDataLayer().push({ "gtm.start": Date.now(), event: "gtm.js" });
+      appendVendorScript(
+        "gtm",
+        `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`,
+      );
+    }
+
+    if (tags.clarity) {
+      const clarityFn = function () {
+        const current = w.clarity as ClarityFn;
+        (current.q = current.q || []).push(arguments);
+      } as ClarityFn;
+      w.clarity = w.clarity || clarityFn;
+      appendVendorScript(
+        "clarity",
+        `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`,
+      );
+    }
+
+    if (tags.cloudflare) {
+      appendVendorScript(
+        "cloudflare",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        { "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }) },
+        "defer",
+      );
+    }
+
+    if (tags.plausible?.src) {
+      appendVendorScript(
+        "plausible",
+        tags.plausible.src,
+        tags.plausible.domain ? { "data-domain": tags.plausible.domain } : {},
+      );
+    }
+  }
+
+  function onReady(): void {
+    initSiteEvents();
+    if (isProductionBuild) loadAnalyticsTags();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady, { once: true });
+  } else {
+    onReady();
+  }
+</script>
