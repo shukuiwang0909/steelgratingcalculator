@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 
-export const DESIGNATIONS = [
+export function getStaticPaths() {
+  const DESIGNATIONS = [
   {
     slug: "19-w-4",
     code: "19-W-4",
@@ -114,13 +115,12 @@ export const DESIGNATIONS = [
     desc: "32-W-4 is the deepest common NAAMM designation, used for maximum load capacity or long unsupported spans in demanding environments.",
     orderNote: "Specify as GB/T 12755 Type I, bearing bar 50×5 mm, pitch 40/100 mm.",
   },
-];
+  ];
 
-export function getStaticPaths() {
-  return DESIGNATIONS.map(d => ({ params: { designation: d.slug }, props: { d } }));
+  return DESIGNATIONS.map(d => ({ params: { designation: d.slug }, props: { d, all: DESIGNATIONS } }));
 }
 
-const { d } = Astro.props;
+const { d, all } = Astro.props;
 const origin = "https://steelgratingcalculator.com";
 const url = `${origin}/naamm/${d.slug}/`;
 
@@ -263,7 +263,7 @@ const toolSchema = {
     <div class="mt-10 pt-8 border-t border-theme">
       <p class="text-sm text-theme-muted mb-3">Other NAAMM Designations:</p>
       <div class="flex flex-wrap gap-2">
-        {DESIGNATIONS.filter(x => x.slug !== d.slug).map(x => (
+        {all.filter(x => x.slug !== d.slug).map(x => (
           <a href={`/naamm/${x.slug}/`} class="text-xs px-3 py-1.5 rounded-full border border-theme text-theme-secondary hover:text-theme-primary transition-colors">{x.code}</a>
         ))}
       </div>
