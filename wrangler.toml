@@ -1,3 +1,7 @@
+routes = [
+  { pattern = "steelgratingcalculator.com/api/_site/events", zone_name = "steelgratingcalculator.com" },
+]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "steelgratingcalculator-events"
