@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import AnalyticsTags from "../components/AnalyticsTags.astro";
 import en from "../i18n/en.json";
 import zh from "../i18n/zh.json";
 
@@ -192,16 +193,9 @@ const nav = [
         }
       })();
     </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CLQ8Q8ES9P"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function(){dataLayer.push(arguments);};
-      window.gtag('js', new Date());
-      window.gtag('config', 'G-CLQ8Q8ES9P');
-    </script>
   </head>
   <body class="min-h-screen flex flex-col relative">
+    <AnalyticsTags />
     <div class="tech-grid"></div>
     <header class="glass sticky top-0 z-50 border-b border-theme">
       <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between relative z-10">
@@ -348,6 +342,7 @@ const nav = [
     <!-- GA4 conversion events (PRD §10): tool_start / tool_complete / chart_view / factory_click / inquiry_submit / inquiry_success -->
     <script is:inline>
       (function () {
+        function initConversionEvents() {
         if (typeof gtag !== 'function') return;
         var path = location.pathname;
 
@@ -405,6 +400,12 @@ const nav = [
           var m = (a.getAttribute('href') || '').match(/\/go\/([a-z0-9-]+)/i);
           if (m) gtag('event', 'factory_click', { factory_key: m[1] });
         });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initConversionEvents);
+        } else {
+          initConversionEvents();
+        }
       })();
     </script>
   </body>
