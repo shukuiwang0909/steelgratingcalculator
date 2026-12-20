@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: script-src 'self' https://www.googletagmanager.com https://plausible.shipsolo.io https://static.cloudflareinsights.com https://www.clarity.ms; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://plausible.shipsolo.io https://cloudflareinsights.com https://*.clarity.ms; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://plausible.shipsolo.io https://cloudflareinsights.com https://*.clarity.ms
+  Content-Security-Policy: script-src 'self' https://www.googletagmanager.com https://plausible.shipsolo.io https://static.cloudflareinsights.com https://www.clarity.ms; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://plausible.shipsolo.io https://cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://plausible.shipsolo.io https://cloudflareinsights.com https://*.clarity.ms
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
