@@ -288,6 +288,8 @@ const description = "免费在线钢格栅重量计算器。输入承重扁钢�
 </Base>
 
 <script>
+import { calculateGratingWeight } from "../../../lib/grating-weight";
+
 (function () {
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -311,11 +313,18 @@ const description = "免费在线钢格栅重量计算器。输入承重扁钢�
 
     if (!H || !T || !P_bb || !d || !P_xb || !L || !W) return;
 
-    const w_bb = (H * T * rho) / P_bb;
-    const w_xb = xbType === 'round'
-      ? (Math.PI / 4 * d * d * rho) / P_xb
-      : (d * d * rho) / P_xb;
-    const w_m2 = w_bb + w_xb;
+    const weight = calculateGratingWeight({
+      bearingBarHeightMm: H,
+      bearingBarThicknessMm: T,
+      bearingBarPitchMm: P_bb,
+      crossBarType: xbType === "square" ? "square" : "round",
+      crossBarSizeMm: d,
+      crossBarPitchMm: P_xb,
+      densityGPerCm3: rho,
+    });
+    const w_bb = weight.bearingBarKgPerM2;
+    const w_xb = weight.crossBarKgPerM2;
+    const w_m2 = weight.totalKgPerM2;
     const w_panel = w_m2 * (L / 1000) * (W / 1000);
     const w_total = w_panel * qty;
     const w_galv = w_m2 * 1.04;
