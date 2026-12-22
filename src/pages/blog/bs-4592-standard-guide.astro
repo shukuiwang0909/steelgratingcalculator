@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import FaqJsonLd from "../../components/FaqJsonLd.astro";
+import { calculateGratingWeight } from "../../lib/grating-weight";
 
 const title = "BS 4592 Steel Grating Standard: Load Classes & Selection Guide";
 const description = "Complete guide to BS 4592 open bar grating standard. Load classes I–IV, deflection limits, materials, testing, and how to select the right class for walkways, platforms, and vehicle areas.";
@@ -23,6 +24,30 @@ const toolSchema = {
   publisher: { "@type": "Organization", name: "SteelGratingCalculator", url: "https://steelgratingcalculator.com" },
   mainEntityOfPage: "https://steelgratingcalculator.com/blog/bs-4592-standard-guide/",
 };
+
+// Direct answer: load class → typical spec → weight per m², computed with the
+// same formula and constants as the steel-grating weight calculator.
+const loadClassWeightAnswer = [
+  { loadClass: "Class I / A15", application: "Pedestrian footways, light access", bearingBar: "20×3 mm @ 30 mm", crossBar: "5 mm round @ 50 mm", height: 20, thickness: 3, xbSize: 5 },
+  { loadClass: "Class II / B125", application: "Industrial walkways, car parks", bearingBar: "25×5 mm @ 30 mm", crossBar: "6 mm round @ 50 mm", height: 25, thickness: 5, xbSize: 6 },
+  { loadClass: "Class III / C250", application: "Heavy platforms, kerbside channels", bearingBar: "30×5 mm @ 30 mm", crossBar: "6 mm round @ 50 mm", height: 30, thickness: 5, xbSize: 6 },
+  { loadClass: "Class IV / D400", application: "Carriageways, loading bays", bearingBar: "40×5 mm @ 30 mm", crossBar: "8 mm round @ 50 mm", height: 40, thickness: 5, xbSize: 8 },
+].map((row) => {
+  const result = calculateGratingWeight({
+    bearingBarHeightMm: row.height,
+    bearingBarThicknessMm: row.thickness,
+    bearingBarPitchMm: 30,
+    crossBarType: "round",
+    crossBarSizeMm: row.xbSize,
+    crossBarPitchMm: 50,
+    densityGPerCm3: 7.85,
+  });
+  return {
+    ...row,
+    kgPerM2: result.totalKgPerM2.toFixed(2),
+    lbPerFt2: result.totalLbPerFt2.toFixed(2),
+  };
+});
 ---
 <Base title={title} description={description} lang="en" ogType="article" {toolSchema}>
   <article class="max-w-3xl mx-auto px-4 py-10">
@@ -53,6 +78,40 @@ const toolSchema = {
         <li class="flex gap-2"><span class="accent-text shrink-0">▸</span> Anti-slip (serrated) required for wet/oily areas</li>
       </ul>
     </div>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-semibold text-theme-primary mb-2">Direct answer: load class to grating weight</h2>
+      <p class="text-sm text-theme-secondary mb-3">For trench covers and floor grating, the load class sets a typical bearing-bar specification — and that specification fixes the theoretical weight per m². The values below are carbon steel (7.85 g/cm³) including cross bars, calculated with the same formula as our <a href="/tools/steel-grating-weight-calculator/" class="accent-text underline">grating weight calculator</a>.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-theme">
+              <th class="text-left py-2 pr-4 text-theme-muted font-medium">Load class (BS 4592 / BS EN 124)</th>
+              <th class="text-left py-2 pr-4 text-theme-muted font-medium">Typical bearing-bar spec (incl. cross bars)</th>
+              <th class="text-right py-2 pr-4 text-theme-muted font-medium">Weight (kg/m²)</th>
+              <th class="text-right py-2 text-theme-muted font-medium">Weight (lb/ft²)</th>
+            </tr>
+          </thead>
+          <tbody class="text-theme-secondary">
+            {loadClassWeightAnswer.map((row) => (
+              <tr class="border-b border-theme/50">
+                <td class="py-2.5 pr-4">
+                  <span class="font-mono font-semibold accent-text">{row.loadClass}</span>
+                  <span class="block text-xs text-theme-muted">{row.application}</span>
+                </td>
+                <td class="py-2.5 pr-4 text-sm">
+                  <span class="font-mono">{row.bearingBar}</span>
+                  <span class="block text-xs text-theme-muted font-mono">+ {row.crossBar}</span>
+                </td>
+                <td class="py-2.5 pr-4 text-right font-mono text-theme-primary">{row.kgPerM2}</td>
+                <td class="py-2.5 text-right font-mono accent-text">{row.lbPerFt2}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-theme-muted mt-2">Weights are theoretical (±2–3%), excluding edge binding and end protrusions. Typical specs are guidance only — verify spans, concentrated loads, and deflection with a structural engineer, and recalculate any other spec with the <a href="/tools/steel-grating-weight-calculator/" class="accent-text underline">grating weight calculator</a>.</p>
+    </section>
 
     <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
 
