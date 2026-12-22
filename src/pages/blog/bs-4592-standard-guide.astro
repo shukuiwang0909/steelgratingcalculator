@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import FaqJsonLd from "../../components/FaqJsonLd.astro";
+import { calculateGratingWeight } from "../../lib/grating-weight";
 
 const title = "BS 4592 Steel Grating Standard: Load Classes & Selection Guide";
 const description = "Complete guide to BS 4592 open bar grating standard. Load classes I–IV, deflection limits, materials, testing, and how to select the right class for walkways, platforms, and vehicle areas.";
@@ -11,6 +12,68 @@ const faqs = [
   ["What deflection limit does BS 4592 specify?", "BS 4592 specifies that maximum deflection under the design load must not exceed span/200, with an absolute limit of 10 mm. For example, a grating spanning 1,200 mm must not deflect more than 6 mm (1,200 ÷ 200). Deflection is measured at mid-span with the panel simply supported at its ends."],
   ["Does BS 4592 cover serrated (anti-slip) grating?", "Yes. BS 4592 covers both plain and serrated bearing bars. For pedestrian use in wet, oily, or outdoor conditions, BS 4592 recommends anti-slip (serrated) gratings. The standard does not specify a minimum coefficient of friction, but GN 2.4 (UK Health and Safety guidance) recommends ≥0.36 for wet conditions."],
 ];
+
+const loadClassWeights = [
+  {
+    cls: "Class I",
+    en124: "A15",
+    bearingBar: "20×3 mm @ 30 mm",
+    crossBar: "5 mm round @ 50 mm",
+    height: 20,
+    thickness: 3,
+    bbPitch: 30,
+    xbSize: 5,
+    xbPitch: 50,
+  },
+  {
+    cls: "Class II",
+    en124: "B125",
+    bearingBar: "25×5 mm @ 30 mm",
+    crossBar: "6 mm round @ 50 mm",
+    height: 25,
+    thickness: 5,
+    bbPitch: 30,
+    xbSize: 6,
+    xbPitch: 50,
+  },
+  {
+    cls: "Class III",
+    en124: "C250",
+    bearingBar: "30×5 mm @ 30 mm",
+    crossBar: "6 mm round @ 50 mm",
+    height: 30,
+    thickness: 5,
+    bbPitch: 30,
+    xbSize: 6,
+    xbPitch: 50,
+  },
+  {
+    cls: "Class IV",
+    en124: "D400",
+    bearingBar: "40×5 mm @ 30 mm",
+    crossBar: "8 mm round @ 50 mm",
+    height: 40,
+    thickness: 5,
+    bbPitch: 30,
+    xbSize: 8,
+    xbPitch: 50,
+  },
+].map((row) => {
+  const result = calculateGratingWeight({
+    bearingBarHeightMm: row.height,
+    bearingBarThicknessMm: row.thickness,
+    bearingBarPitchMm: row.bbPitch,
+    crossBarType: "round",
+    crossBarSizeMm: row.xbSize,
+    crossBarPitchMm: row.xbPitch,
+    densityGPerCm3: 7.85,
+  });
+  return {
+    ...row,
+    weightKgPerM2: result.totalKgPerM2,
+    weightLbPerFt2: result.totalLbPerFt2,
+  };
+});
 
 const toolSchema = {
   "@type": "Article",
@@ -55,6 +118,37 @@ const toolSchema = {
     </div>
 
     <div class="prose max-w-none text-theme-secondary leading-relaxed space-y-8">
+
+      <section>
+        <h2 class="text-2xl font-semibold text-theme-primary">Load Class → Bearing Bar → Weight (Direct Answer)</h2>
+        <p class="text-sm mb-3">The table below maps each BS 4592 load class (with its BS EN 124 trench-cover equivalent) to a typical bearing-bar specification and the resulting theoretical weight per m². Weights are calculated with the same formula and carbon-steel density (7.85 g/cm³) used by our <a href="/tools/steel-grating-weight-calculator/" class="accent-text underline">grating weight calculator</a>, including the listed round cross bars.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-theme">
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Load class (BS 4592 / EN 124)</th>
+                <th class="text-left py-2 pr-4 text-theme-muted font-medium">Typical bearing-bar spec</th>
+                <th class="text-right py-2 pr-4 text-theme-muted font-medium">Weight (kg/m²)</th>
+                <th class="text-right py-2 text-theme-muted font-medium">Weight (lb/ft²)</th>
+              </tr>
+            </thead>
+            <tbody class="text-theme-secondary">
+              {loadClassWeights.map((row) => (
+                <tr class="border-b border-theme/50">
+                  <td class="py-2.5 pr-4 font-mono font-semibold accent-text whitespace-nowrap">{row.cls} / {row.en124}</td>
+                  <td class="py-2.5 pr-4">
+                    <div class="text-theme-primary font-mono">{row.bearingBar}</div>
+                    <div class="text-xs text-theme-muted">with {row.crossBar} cross bars</div>
+                  </td>
+                  <td class="py-2.5 pr-4 text-right font-mono text-theme-primary whitespace-nowrap">{row.weightKgPerM2.toFixed(2)}</td>
+                  <td class="py-2.5 text-right font-mono accent-text whitespace-nowrap">{row.weightLbPerFt2.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-theme-muted mt-2">Theoretical values ±2–3%; end banding, end protrusions and galvanizing are not included. 1 kg/m² = 0.204816 lb/ft². Confirm load class and span with a structural engineer.</p>
+      </section>
 
       <section>
         <h2 class="text-2xl font-semibold text-theme-primary">What is BS 4592?</h2>
