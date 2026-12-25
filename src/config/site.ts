@@ -18,6 +18,7 @@ export interface AnalyticsTagsConfig {
 
 export const analyticsTags: AnalyticsTagsConfig = {
   ga4: "G-CLQ8Q8ES9P",
+  gtm: "GTM-PCJBQNN3",
   clarity: "zv9ef92rji",
   cloudflare: "b755f072bc2e4bae8ab368f725d6389f",
   plausible: {
