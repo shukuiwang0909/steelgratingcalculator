@@ -37,8 +37,22 @@ const isProductionBuild = import.meta.env.PROD;
       }
       if (!tags) return;
 
+      function vendorSrcPresent(src) {
+        const base = src.split("?")[0];
+        const hasQuery = src.indexOf("?") !== -1;
+        const scripts = document.querySelectorAll("script[src]");
+        for (let i = 0; i < scripts.length; i += 1) {
+          const existingSrc = scripts[i].getAttribute("src") || "";
+          if (!existingSrc) continue;
+          if (existingSrc === src) return true;
+          if (!hasQuery && existingSrc.indexOf(base) === 0) return true;
+        }
+        return false;
+      }
+
       function appendVendorScript(id, src, attrs, mode) {
         if (document.querySelector('script[data-shipsite-analytics="' + id + '"]')) return;
+        if (vendorSrcPresent(src)) return;
 
         const script = document.createElement("script");
         script.src = src;
@@ -58,59 +72,60 @@ const isProductionBuild = import.meta.env.PROD;
       }
 
       if (tags.ga4) {
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () {
-          window.dataLayer.push(arguments);
-        };
-        window.gtag("js", new Date());
-        window.gtag("config", tags.ga4);
-        appendVendorScript(
-          "ga4",
-          "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(tags.ga4),
-          undefined,
-          "async"
-        );
+        const ga4Src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(tags.ga4);
+        if (!vendorSrcPresent(ga4Src)) {
+          window.dataLayer = window.dataLayer || [];
+          if (typeof window.gtag !== "function") {
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag("js", new Date());
+          }
+          window.gtag("config", tags.ga4);
+          appendVendorScript("ga4", ga4Src, undefined, "async");
+        }
       }
 
       if (tags.gtm) {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-        appendVendorScript(
-          "gtm",
-          "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(tags.gtm),
-          undefined,
-          "async"
-        );
+        const gtmSrc = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(tags.gtm);
+        if (!vendorSrcPresent(gtmSrc)) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+          appendVendorScript("gtm", gtmSrc, undefined, "async");
+        }
       }
 
       if (tags.clarity) {
-        window.clarity = window.clarity || function () {
-          (window.clarity.q = window.clarity.q || []).push(arguments);
-        };
-        appendVendorScript(
-          "clarity",
-          "https://www.clarity.ms/tag/" + encodeURIComponent(tags.clarity),
-          undefined,
-          "async"
-        );
+        const claritySrc = "https://www.clarity.ms/tag/" + encodeURIComponent(tags.clarity);
+        if (!vendorSrcPresent(claritySrc)) {
+          window.clarity = window.clarity || function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+          };
+          appendVendorScript("clarity", claritySrc, undefined, "async");
+        }
       }
 
       if (tags.cloudflare) {
-        appendVendorScript(
-          "cloudflare",
-          "https://static.cloudflareinsights.com/beacon.min.js",
-          { "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }) },
-          "defer"
-        );
+        const cfSrc = "https://static.cloudflareinsights.com/beacon.min.js";
+        if (!vendorSrcPresent(cfSrc)) {
+          appendVendorScript(
+            "cloudflare",
+            cfSrc,
+            { "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }) },
+            "defer"
+          );
+        }
       }
 
       if (tags.plausible && tags.plausible.src) {
-        appendVendorScript(
-          "plausible",
-          tags.plausible.src,
-          tags.plausible.domain ? { "data-domain": tags.plausible.domain } : undefined,
-          "async"
-        );
+        if (!vendorSrcPresent(tags.plausible.src)) {
+          appendVendorScript(
+            "plausible",
+            tags.plausible.src,
+            tags.plausible.domain ? { "data-domain": tags.plausible.domain } : undefined,
+            "async"
+          );
+        }
       }
     })();
   </script>
