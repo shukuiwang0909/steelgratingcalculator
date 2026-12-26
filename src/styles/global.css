@@ -207,3 +207,9 @@ body::before {
 .accent-border { border-color: var(--accent); }
 /* Dark foreground for text sitting on accent-bg (unlayered rule beats Tailwind utilities) */
 .on-accent { color: #07090c; }
+
+/* Home step numerals: use full-opacity primary ink on the dark card surface so 01/02/03 clear 4.5:1 */
+.dark div.card.h-full > span.text-5xl.font-bold {
+  color: var(--text-primary);
+  opacity: 1;
+}
