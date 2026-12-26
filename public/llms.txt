@@ -10,6 +10,7 @@
 - [Panel Count Estimator](https://steelgratingcalculator.com/tools/panel-count-estimator/): Enter total floor area (m² or ft²), panel size (1000×500 / 1000×1000 / 2000×1000 / 3000×1000mm or custom), and waste factor (5–20%) to get exact panel count, order quantity, and total weight estimate for freight planning.
 - [FOB Price Calculator](https://steelgratingcalculator.com/tools/fob-price-calculator/): Convert RMB factory price to USD/EUR/GBP FOB quotes with live exchange rates. Accounts for freight-to-port, inland transport, and export customs charges. Output: landed FOB price per tonne and per m².
 - [Container Loading Calculator](https://steelgratingcalculator.com/tools/container-loading-calculator/): Calculate how many steel grating panels fit in a 20ft or 40ft container. Optimizes stacking orientation, calculates total weight vs. container payload limit (20ft: 26t / 40ft: 27t), and produces a loading plan summary.
+- [Bar Grating Calculator](https://steelgratingcalculator.com/bar-grating-calculator/): Bar grating designation decoder — enter a NAAMM code (such as 19-W-4) or a GB/T 12755 code (such as G325/30/100) to get bearing bar height × thickness in mm and inches, bearing bar pitch, cross bar, surface type, and estimated weight per m² in both kg/m² and lb/ft².
 
 ## Technical Articles
 
