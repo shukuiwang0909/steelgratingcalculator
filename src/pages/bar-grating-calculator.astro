@@ -1,0 +1,390 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  decodeBarGratingDesignation,
+  formatInch,
+  formatKgPerM2,
+  formatLbPerFt2,
+  formatMm,
+} from '../lib/bar-grating-designation';
+import type { BarGratingDecodeSuccess } from '../lib/bar-grating-designation';
+
+const title = 'Bar Grating Calculator — Decode NAAMM & GB/T 12755 Codes';
+const description = 'Free bar grating calculator: enter a NAAMM code such as 19-W-4 or a GB/T 12755 code such as G325/30/100 to decode bearing bar height × thickness, pitch, cross bar, surface type and estimated weight per m² in kg/m² and lb/ft².';
+
+const faqs = [
+  {
+    q: 'What does the designation 19-W-4 mean?',
+    a: 'In NAAMM MBG 531 notation, 19 is the bearing bar depth code (19/16 in ≈ 30 mm), W is the welded / plain surface, and 4 is the bearing bar thickness code (≈ 5 mm). This decoder assumes a 30 mm bearing bar pitch and 6 mm round cross bars at 100 mm pitch.',
+  },
+  {
+    q: 'What does G325/30/100 mean in GB/T 12755?',
+    a: 'G marks a bar grating designation, 325 means 32 mm high × 5 mm thick bearing bars, 30 is the bearing bar pitch in mm, and 100 is the cross bar pitch in mm. G253/30 means 25 mm × 3 mm bearing bars at 30 mm pitch, with the default 100 mm cross bar pitch.',
+  },
+  {
+    q: 'Why is the weight shown as an estimate?',
+    a: 'The decoder calculates weight from carbon steel density 7.85 g/cm³ and default 6 mm round cross bars. Edge binding, end protrusions, galvanizing and mill tolerances are excluded, so allow about ±2–3%. Use the weight calculator for material choice, panel size and order totals.',
+  },
+  {
+    q: 'How is this different from the steel grating weight calculator?',
+    a: 'This page is a designation decoder: it converts a NAAMM or GB/T 12755 code into dimensions and a quick reference weight. The weight calculator lets you change material, cross bar type and size, panel dimensions and quantity, and outputs panel and order weights.',
+  },
+  {
+    q: 'Does a GB/T 12755 designation specify plain or serrated surface?',
+    a: 'No. The G-code defines bearing bar size and pitches. Plain or serrated (anti-slip) surface must be confirmed separately with the supplier, while NAAMM codes use W for plain / welded and I for serrated.',
+  },
+];
+
+const quickInputs = ['19-W-4', '15-W-4', '11-W-4', 'G325/30/100', 'G253/30'];
+const exampleInputs = ['19-W-4', '15-W-4', 'G325/30/100', 'G253/30'];
+
+const examples: BarGratingDecodeSuccess[] = [];
+for (const designation of exampleInputs) {
+  const result = decodeBarGratingDesignation(designation);
+  if (result.ok) examples.push(result);
+}
+
+const initialInput = '19-W-4';
+const initialResult = decodeBarGratingDesignation(initialInput);
+const initial: BarGratingDecodeSuccess | null = initialResult.ok ? initialResult : null;
+
+function surfaceLabel(type: BarGratingDecodeSuccess['surfaceType']): string {
+  if (type === 'plain') return 'Plain / welded';
+  if (type === 'serrated') return 'Serrated (anti-slip)';
+  return 'Not specified by code';
+}
+
+function crossBarLabel(result: BarGratingDecodeSuccess): string {
+  const kind = result.crossBar.type === 'round' ? 'round bar' : 'square bar';
+  return `${formatMm(result.crossBar.sizeMm, 0)} ${kind} @ ${formatMm(result.crossBar.pitchMm, 0)} pitch (${formatInch(result.crossBar.pitchIn, 2)})`;
+}
+
+function bearingMm(result: BarGratingDecodeSuccess): string {
+  return `${formatMm(result.bearingBarHeightMm, 1)} × ${formatMm(result.bearingBarThicknessMm, 1)}`;
+}
+
+function bearingIn(result: BarGratingDecodeSuccess): string {
+  return `${formatInch(result.bearingBarHeightIn, 4)} × ${formatInch(result.bearingBarThicknessIn, 4)}`;
+}
+
+function pitchLabel(result: BarGratingDecodeSuccess): string {
+  return `${formatMm(result.bearingBarPitchMm, 1)} / ${formatInch(result.bearingBarPitchIn, 4)}`;
+}
+
+const toolSchema = {
+  '@type': 'SoftwareApplication',
+  name: 'Bar Grating Designation Calculator',
+  applicationCategory: 'EngineeringApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description,
+  url: 'https://steelgratingcalculator.com/bar-grating-calculator/',
+};
+---
+<Base title={title} description={description} lang='en' {faqs} {toolSchema}>
+
+  <section class='max-w-6xl mx-auto px-4 py-10'>
+
+    <nav class='text-xs text-theme-muted mb-6 flex items-center gap-2'>
+      <a href='/' class='hover:text-theme-primary transition-colors'>Home</a>
+      <span>/</span>
+      <a href='/bar-grating-calculator/' class='accent-text'>Bar Grating Calculator</a>
+    </nav>
+
+    <div class='mb-8'>
+      <div class='inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme accent-border accent-text text-xs font-mono uppercase tracking-wider mb-4'>
+        <span class='w-1.5 h-1.5 rounded-full accent-bg'></span>
+        Designation Decoder · NAAMM MBG 531 / GB/T 12755
+      </div>
+      <h1 class='text-3xl font-semibold text-theme-primary mb-3'>Bar Grating Calculator</h1>
+      <p class='text-theme-secondary max-w-2xl leading-relaxed'>
+        Enter a bar grating designation such as <span class='font-mono accent-text'>19-W-4</span> or <span class='font-mono accent-text'>G325/30/100</span> to decode bearing bar height × thickness in mm and inches, bearing bar pitch, cross bar, surface type, and an estimated weight per m² in kg/m² and lb/ft². This is a designation decoder — use the plain links below to take the decoded specification into the weight, load capacity and open area calculators.
+      </p>
+    </div>
+
+    <div class='grid lg:grid-cols-[1fr_380px] gap-6'>
+
+      <div class='space-y-5'>
+
+        <div class='card'>
+          <h2 class='text-sm font-semibold text-theme-primary uppercase tracking-wide mb-4 flex items-center gap-2'>
+            <span class='w-1 h-4 accent-bg rounded-full'></span>
+            Decode a designation
+          </h2>
+          <form id='decode-form' class='space-y-3'>
+            <div>
+              <label class='label' for='designation-input'>Designation</label>
+              <div class='flex flex-col sm:flex-row gap-2'>
+                <input id='designation-input' name='designation' type='text' class='input font-mono' value={initialInput} placeholder='19-W-4 or G325/30/100' autocomplete='off' spellcheck='false' />
+                <button type='submit' class='accent-bg on-accent font-semibold rounded-lg px-5 py-2 text-sm hover:opacity-90 transition-opacity shrink-0'>Decode</button>
+              </div>
+              <p class='input-hint'>NAAMM: 19-W-4, 15-W-4, 11-W-4 · GB/T 12755: G325/30/100, G253/30</p>
+            </div>
+            <div class='flex flex-wrap items-center gap-2'>
+              <span class='text-xs text-theme-muted uppercase tracking-wide'>Quick try:</span>
+              {quickInputs.map((designation) => (
+                <button type='button' data-designation={designation} class='quick-designation text-xs font-mono border border-theme rounded-lg px-2.5 py-1 text-theme-secondary hover:text-theme-primary hover:border-theme-muted transition-colors'>{designation}</button>
+              ))}
+            </div>
+            <p id='decode-error' class='hidden text-sm text-red-400' role='alert'></p>
+          </form>
+        </div>
+
+        <div class='card'>
+          <div class='flex items-center justify-between gap-3 mb-4'>
+            <h2 class='text-sm font-semibold text-theme-primary uppercase tracking-wide flex items-center gap-2'>
+              <span class='w-1 h-4 accent-bg rounded-full'></span>
+              Decoded specification
+            </h2>
+            <span class='text-xs font-mono text-theme-muted'>NAAMM / GB/T</span>
+          </div>
+          <dl class='grid sm:grid-cols-2 gap-3'>
+            <div class='p-3 bg-theme-tertiary rounded-lg border border-theme'>
+              <dt class='text-xs text-theme-muted uppercase tracking-wide mb-1'>Bearing bar height × thickness (mm)</dt>
+              <dd id='out-bearing-mm' class='text-base font-semibold text-theme-primary font-mono'>{initial ? bearingMm(initial) : '—'}</dd>
+            </div>
+            <div class='p-3 bg-theme-tertiary rounded-lg border border-theme'>
+              <dt class='text-xs text-theme-muted uppercase tracking-wide mb-1'>Bearing bar height × thickness (inches)</dt>
+              <dd id='out-bearing-in' class='text-base font-semibold text-theme-primary font-mono'>{initial ? bearingIn(initial) : '—'}</dd>
+            </div>
+            <div class='p-3 bg-theme-tertiary rounded-lg border border-theme'>
+              <dt class='text-xs text-theme-muted uppercase tracking-wide mb-1'>Bearing bar pitch</dt>
+              <dd id='out-pitch' class='text-base font-semibold text-theme-primary font-mono'>{initial ? pitchLabel(initial) : '—'}</dd>
+            </div>
+            <div class='p-3 bg-theme-tertiary rounded-lg border border-theme'>
+              <dt class='text-xs text-theme-muted uppercase tracking-wide mb-1'>Cross bar</dt>
+              <dd id='out-crossbar' class='text-sm font-semibold text-theme-primary'>{initial ? crossBarLabel(initial) : '—'}</dd>
+            </div>
+            <div class='p-3 bg-theme-tertiary rounded-lg border border-theme'>
+              <dt class='text-xs text-theme-muted uppercase tracking-wide mb-1'>Surface type</dt>
+              <dd id='out-surface' class='text-base font-semibold text-theme-primary'>{initial ? surfaceLabel(initial.surfaceType) : '—'}</dd>
+            </div>
+            <div class='p-3 bg-theme-tertiary rounded-lg border border-theme'>
+              <dt class='text-xs text-theme-muted uppercase tracking-wide mb-1'>Standard</dt>
+              <dd id='out-standard' class='text-base font-semibold text-theme-primary font-mono'>{initial ? initial.standard : '—'}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class='card bg-theme-tertiary'>
+          <h3 class='text-xs font-semibold uppercase tracking-wider text-theme-muted mb-3'>How to read a designation</h3>
+          <div class='space-y-3 text-sm text-theme-secondary'>
+            <p><span class='font-mono accent-text'>19-W-4</span> — NAAMM MBG 531: <span class='text-theme-primary'>19</span> is the bearing bar depth code (19/16 in ≈ 30 mm), <span class='text-theme-primary'>W</span> is welded / plain surface (<span class='font-mono'>I</span> = serrated), and <span class='text-theme-primary'>4</span> is the bearing bar thickness code (≈ 5 mm).</p>
+            <p><span class='font-mono accent-text'>G325/30/100</span> — GB/T 12755: <span class='text-theme-primary'>G</span> = bar grating, <span class='text-theme-primary'>325</span> = 32 mm high × 5 mm thick bearing bar, <span class='text-theme-primary'>30</span> = bearing bar pitch in mm, <span class='text-theme-primary'>100</span> = cross bar pitch in mm.</p>
+          </div>
+          <p class='text-xs text-theme-muted mt-3'>When pitches are omitted the decoder applies 30 mm bearing bar pitch and 100 mm cross bar pitch defaults. GB/T 12755 G-codes do not encode plain or serrated surface.</p>
+        </div>
+
+      </div>
+
+      <div class='space-y-4'>
+        <div class='card sticky top-20'>
+          <p class='text-xs text-theme-muted uppercase tracking-wide mb-1'>Designation</p>
+          <p id='out-designation' class='text-2xl font-bold accent-text font-mono mb-4'>{initial ? initial.designation : '—'}</p>
+
+          <div class='p-4 accent-bg rounded-lg'>
+            <p class='text-xs uppercase tracking-wide mb-1 on-accent opacity-80'>Estimated weight per m²</p>
+            <p id='out-weight-kg' class='text-3xl font-bold on-accent font-mono'>{initial ? formatKgPerM2(initial.weightKgPerM2, 1) : '—'}</p>
+            <p id='out-weight-lb' class='text-sm on-accent opacity-80 font-mono mt-1'>{initial ? formatLbPerFt2(initial.weightLbPerFt2, 1) : '—'}</p>
+          </div>
+
+          <div class='mt-4 space-y-2'>
+            <p class='text-xs font-semibold uppercase tracking-wider text-theme-muted'>Take this spec further</p>
+            <a href='/tools/steel-grating-weight-calculator/' class='flex items-center justify-between gap-2 p-3 bg-theme-tertiary rounded-lg border border-theme text-sm text-theme-primary hover:border-theme-muted transition-colors'>
+              <span>Steel Grating Weight Calculator</span>
+              <span class='accent-text'>→</span>
+            </a>
+            <a href='/tools/bar-grating-load-capacity-calculator/' class='flex items-center justify-between gap-2 p-3 bg-theme-tertiary rounded-lg border border-theme text-sm text-theme-primary hover:border-theme-muted transition-colors'>
+              <span>Bar Grating Load Capacity Calculator</span>
+              <span class='accent-text'>→</span>
+            </a>
+            <a href='/tools/open-area-percentage-calculator/' class='flex items-center justify-between gap-2 p-3 bg-theme-tertiary rounded-lg border border-theme text-sm text-theme-primary hover:border-theme-muted transition-colors'>
+              <span>Open Area Percentage Calculator</span>
+              <span class='accent-text'>→</span>
+            </a>
+          </div>
+
+          <p class='text-xs text-theme-muted mt-4 pt-3 border-t border-theme'>
+            Estimate uses carbon steel 7.85 g/cm³ and 6 mm round cross bars at the decoded pitch. Verify with a qualified engineer before ordering.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <section class='mt-12 pt-8 border-t border-theme'>
+      <div class='flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6'>
+        <div>
+          <h2 class='text-lg font-semibold text-theme-primary'>Worked designation examples</h2>
+          <p class='text-sm text-theme-secondary mt-1 max-w-2xl'>
+            Server-rendered examples from the same decoder. Weights assume carbon steel (7.85 g/cm³) and 6 mm round cross bars at the pitch shown; allow ±2–3% for manufacturing tolerances.
+          </p>
+        </div>
+        <span class='text-xs font-mono text-theme-muted shrink-0'>mm + in · kg/m² + lb/ft²</span>
+      </div>
+      <div class='overflow-x-auto border border-theme rounded-xl'>
+        <table class='w-full min-w-[920px] text-sm text-left'>
+          <thead class='bg-theme-tertiary text-xs uppercase tracking-wide text-theme-muted'>
+            <tr>
+              <th class='px-4 py-3 font-semibold'>Designation</th>
+              <th class='px-4 py-3 font-semibold'>Standard</th>
+              <th class='px-4 py-3 font-semibold'>Bearing bar H × T</th>
+              <th class='px-4 py-3 font-semibold'>BB pitch</th>
+              <th class='px-4 py-3 font-semibold'>Cross bar</th>
+              <th class='px-4 py-3 font-semibold'>Surface</th>
+              <th class='px-4 py-3 font-semibold text-right'>kg/m²</th>
+              <th class='px-4 py-3 font-semibold text-right'>lb/ft²</th>
+            </tr>
+          </thead>
+          <tbody>
+            {examples.map((result) => (
+              <tr class='border-t border-theme hover:bg-theme-tertiary transition-colors align-top'>
+                <td class='px-4 py-3 font-mono font-semibold accent-text whitespace-nowrap'>{result.designation}</td>
+                <td class='px-4 py-3 text-theme-secondary whitespace-nowrap'>{result.standard}</td>
+                <td class='px-4 py-3'>
+                  <div class='text-theme-primary font-mono'>{bearingMm(result)}</div>
+                  <div class='text-xs text-theme-muted font-mono'>{bearingIn(result)}</div>
+                </td>
+                <td class='px-4 py-3 text-theme-secondary font-mono whitespace-nowrap'>{pitchLabel(result)}</td>
+                <td class='px-4 py-3 text-theme-secondary text-xs'>{crossBarLabel(result)}</td>
+                <td class='px-4 py-3 text-theme-secondary'>{surfaceLabel(result.surfaceType)}</td>
+                <td class='px-4 py-3 text-right font-mono text-theme-primary whitespace-nowrap'>{formatKgPerM2(result.weightKgPerM2, 1)}</td>
+                <td class='px-4 py-3 text-right font-mono accent-text whitespace-nowrap'>{formatLbPerFt2(result.weightLbPerFt2, 1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class='text-xs text-theme-muted mt-3'>
+        NAAMM designations use a 30 mm bearing bar pitch and 100 mm cross bar pitch default in this decoder. G253/30 shows a GB/T code with a 30 mm bearing bar pitch and the default 100 mm cross bar pitch.
+      </p>
+    </section>
+
+    <section class='mt-12 pt-8 border-t border-theme'>
+      <h2 class='text-lg font-semibold text-theme-primary mb-2'>Use the decoded specification</h2>
+      <p class='text-sm text-theme-secondary max-w-2xl mb-6'>
+        The decoder gives you the bar sizes and a reference weight. Continue in the dedicated calculators to change material, check structural capacity or calculate drainage open area.
+      </p>
+      <div class='grid md:grid-cols-3 gap-4'>
+        <a href='/tools/steel-grating-weight-calculator/' class='card card-accent group'>
+          <span class='text-xs font-mono accent-text uppercase tracking-wider'>Tool 01</span>
+          <h3 class='font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1'>Steel Grating Weight Calculator</h3>
+          <p class='text-sm text-theme-secondary mt-1'>Change material, cross bar type, panel size and quantity for kg/m², panel and order weights.</p>
+        </a>
+        <a href='/tools/bar-grating-load-capacity-calculator/' class='card card-accent group'>
+          <span class='text-xs font-mono accent-text uppercase tracking-wider'>Tool 02</span>
+          <h3 class='font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1'>Bar Grating Load Capacity</h3>
+          <p class='text-sm text-theme-secondary mt-1'>Check allowable UDL and point load by span to NAAMM MBG 531 and BS 4592.</p>
+        </a>
+        <a href='/tools/open-area-percentage-calculator/' class='card card-accent group'>
+          <span class='text-xs font-mono accent-text uppercase tracking-wider'>Tool 03</span>
+          <h3 class='font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1'>Open Area Percentage</h3>
+          <p class='text-sm text-theme-secondary mt-1'>Calculate drainage and ventilation open area from bearing bar and cross bar dimensions.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class='mt-12 pt-8 border-t border-theme'>
+      <h2 class='text-lg font-semibold text-theme-primary mb-6'>Frequently Asked Questions</h2>
+      <div class='space-y-3 max-w-3xl'>
+        {faqs.map((f) => (
+          <details class='group bg-theme-card border border-theme rounded-xl overflow-hidden'>
+            <summary class='flex items-center justify-between gap-3 px-5 py-4 cursor-pointer font-medium text-theme-primary list-none'>
+              {f.q}
+              <svg class='w-4 h-4 shrink-0 text-theme-muted group-open:rotate-180 transition-transform' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/></svg>
+            </summary>
+            <div class='px-5 pb-4 text-sm text-theme-secondary leading-relaxed'>{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+  </section>
+
+</Base>
+
+<script>
+import {
+  decodeBarGratingDesignation,
+  formatInch,
+  formatKgPerM2,
+  formatLbPerFt2,
+  formatMm,
+} from '../lib/bar-grating-designation';
+
+(function () {
+  const form = document.getElementById('decode-form') as HTMLFormElement | null;
+  const input = document.getElementById('designation-input') as HTMLInputElement | null;
+  const errorEl = document.getElementById('decode-error');
+  const quickButtons = document.querySelectorAll<HTMLButtonElement>('.quick-designation');
+
+  function setText(id: string, text: string): void {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function surfaceLabel(type: string): string {
+    if (type === 'plain') return 'Plain / welded';
+    if (type === 'serrated') return 'Serrated (anti-slip)';
+    return 'Not specified by code';
+  }
+
+  function render(value: string): void {
+    const result = decodeBarGratingDesignation(value);
+    if (!result.ok) {
+      if (errorEl) {
+        errorEl.textContent = result.reason;
+        errorEl.classList.remove('hidden');
+      }
+      return;
+    }
+    if (errorEl) errorEl.classList.add('hidden');
+
+    const kind = result.crossBar.type === 'round' ? 'round bar' : 'square bar';
+    const crossBar = `${formatMm(result.crossBar.sizeMm, 0)} ${kind} @ ${formatMm(result.crossBar.pitchMm, 0)} pitch (${formatInch(result.crossBar.pitchIn, 2)})`;
+
+    setText('out-designation', result.designation);
+    setText('out-standard', result.standard);
+    setText('out-bearing-mm', `${formatMm(result.bearingBarHeightMm, 1)} × ${formatMm(result.bearingBarThicknessMm, 1)}`);
+    setText('out-bearing-in', `${formatInch(result.bearingBarHeightIn, 4)} × ${formatInch(result.bearingBarThicknessIn, 4)}`);
+    setText('out-pitch', `${formatMm(result.bearingBarPitchMm, 1)} / ${formatInch(result.bearingBarPitchIn, 4)}`);
+    setText('out-crossbar', crossBar);
+    setText('out-surface', surfaceLabel(result.surfaceType));
+    setText('out-weight-kg', formatKgPerM2(result.weightKgPerM2, 1));
+    setText('out-weight-lb', formatLbPerFt2(result.weightLbPerFt2, 1));
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    render(input?.value || '');
+  });
+
+  input?.addEventListener('change', () => {
+    render(input?.value || '');
+  });
+
+  quickButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const value = button.dataset.designation || '';
+      if (input) input.value = value;
+      render(value);
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = params.get('d') || params.get('designation');
+  if (fromQuery && input) {
+    input.value = fromQuery;
+    render(fromQuery);
+  } else if (input && input.value) {
+    render(input.value);
+  }
+})();
+</script>
+
+<style>
+  .label { display:block; font-size:.75rem; font-weight:600; margin-bottom:.25rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }
+  .input { width:100%; border:1px solid var(--border-color); border-radius:.5rem; padding:.5rem .75rem; background-color:var(--bg-secondary); color:var(--text-primary); font-size:.875rem; outline:none; transition:all .2s; }
+  .input:focus { box-shadow:0 0 0 1px #f59e0b; }
+  .input-hint { margin-top:.25rem; font-size:.75rem; color:var(--text-muted); }
+</style>
