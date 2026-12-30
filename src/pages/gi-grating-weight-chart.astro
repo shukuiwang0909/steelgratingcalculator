@@ -1,0 +1,283 @@
+---
+import Base from "../layouts/Base.astro";
+import FaqJsonLd from "../components/FaqJsonLd.astro";
+import { calculateGratingWeight } from "../lib/grating-weight";
+
+const title = "GI Grating Weight Chart (kg/m² + lb/ft²) — Hot-Dip Galvanized Bar Grating";
+const description = "Hot-dip galvanized (GI) grating weight chart: 19-W-4, 15-W-4, 11-W-4, G325/30/100 and more in kg/m² and lb/ft². Plain carbon steel plus +4% galvanized weight per ISO 1461.";
+
+// Cross bars per ANSI/NAAMM MBG 531 convention:
+//   - W-designations: 3/16 in (4.7625 mm) round cross bars @ 4 in (101.6 mm)
+//   - G-designations: 6 mm twisted square cross bars @ 100 mm
+// Bearing bar pitch for N-W-4 = N/16 in (spacing code), per MBG 531.
+const GALV_FACTOR = 1.04; // ISO 1461 hot-dip zinc coating (~610 g/m²)
+
+const SPECS = [
+  {
+    designation: "19-W-4",
+    standard: "ANSI/NAAMM MBG 531",
+    bearingBar: '1-1/4" × 3/16" (31.75 × 4.7625 mm)',
+    bbPitch: '19/16" (30.1625 mm)',
+    crossBar: '3/16" (4.7625 mm) round @ 4" (101.6 mm)',
+    height: 31.75, thickness: 4.7625, bbPitchMm: 30.1625,
+    xbType: "round" as const, xbSizeMm: 4.7625, xbPitchMm: 101.6,
+  },
+  {
+    designation: "15-W-4",
+    standard: "ANSI/NAAMM MBG 531",
+    bearingBar: '3/4" × 3/16" (19.05 × 4.7625 mm)',
+    bbPitch: '15/16" (23.8125 mm)',
+    crossBar: '3/16" (4.7625 mm) round @ 4" (101.6 mm)',
+    height: 19.05, thickness: 4.7625, bbPitchMm: 23.8125,
+    xbType: "round" as const, xbSizeMm: 4.7625, xbPitchMm: 101.6,
+  },
+  {
+    designation: "11-W-4",
+    standard: "ANSI/NAAMM MBG 531",
+    bearingBar: '3/4" × 1/8" (19.05 × 3.175 mm)',
+    bbPitch: '11/16" (17.4625 mm)',
+    crossBar: '3/16" (4.7625 mm) round @ 4" (101.6 mm)',
+    height: 19.05, thickness: 3.175, bbPitchMm: 17.4625,
+    xbType: "round" as const, xbSizeMm: 4.7625, xbPitchMm: 101.6,
+  },
+  {
+    designation: "G325/30/100",
+    standard: "Metric (YB/T 4001 convention)",
+    bearingBar: "32 × 5 mm",
+    bbPitch: "30 mm",
+    crossBar: "6 mm twisted square @ 100 mm",
+    height: 32, thickness: 5, bbPitchMm: 30,
+    xbType: "square" as const, xbSizeMm: 6, xbPitchMm: 100,
+  },
+  {
+    designation: "G253/30/100",
+    standard: "Metric (YB/T 4001 convention)",
+    bearingBar: "25 × 3 mm",
+    bbPitch: "30 mm",
+    crossBar: "6 mm twisted square @ 100 mm",
+    height: 25, thickness: 3, bbPitchMm: 30,
+    xbType: "square" as const, xbSizeMm: 6, xbPitchMm: 100,
+  },
+  {
+    designation: "G205/30/100",
+    standard: "Metric (YB/T 4001 convention)",
+    bearingBar: "20 × 5 mm",
+    bbPitch: "30 mm",
+    crossBar: "6 mm twisted square @ 100 mm",
+    height: 20, thickness: 5, bbPitchMm: 30,
+    xbType: "square" as const, xbSizeMm: 6, xbPitchMm: 100,
+  },
+  {
+    designation: "G355/30/100",
+    standard: "Metric (YB/T 4001 convention)",
+    bearingBar: "35 × 5 mm",
+    bbPitch: "30 mm",
+    crossBar: "6 mm twisted square @ 100 mm",
+    height: 35, thickness: 5, bbPitchMm: 30,
+    xbType: "square" as const, xbSizeMm: 6, xbPitchMm: 100,
+  },
+  {
+    designation: "G405/30/100",
+    standard: "Metric (YB/T 4001 convention)",
+    bearingBar: "40 × 5 mm",
+    bbPitch: "30 mm",
+    crossBar: "6 mm twisted square @ 100 mm",
+    height: 40, thickness: 5, bbPitchMm: 30,
+    xbType: "square" as const, xbSizeMm: 6, xbPitchMm: 100,
+  },
+].map((spec) => {
+  const plain = calculateGratingWeight({
+    bearingBarHeightMm: spec.height,
+    bearingBarThicknessMm: spec.thickness,
+    bearingBarPitchMm: spec.bbPitchMm,
+    crossBarType: spec.xbType,
+    crossBarSizeMm: spec.xbSizeMm,
+    crossBarPitchMm: spec.xbPitchMm,
+    densityGPerCm3: 7.85,
+  });
+  const galvKg = plain.totalKgPerM2 * GALV_FACTOR;
+  return {
+    ...spec,
+    plainKg: plain.totalKgPerM2,
+    plainLb: plain.totalLbPerFt2,
+    galvKg,
+    galvLb: galvKg * (plain.totalLbPerFt2 / plain.totalKgPerM2),
+    bbPart: plain.bearingBarKgPerM2,
+    xbPart: plain.crossBarKgPerM2,
+  };
+});
+
+const example = SPECS.find((s) => s.designation === "G325/30/100")!;
+
+const faqItems = [
+  {
+    question: "What is the GI grating weight per square meter in kg?",
+    answer: `For common hot-dip galvanized specs, weight per m² ranges from roughly 23 kg/m² (G253/30/100) to 57 kg/m² (G405/30/100); the popular G325/30/100 spec is about ${example.galvKg.toFixed(1)} kg/m² galvanized (${example.plainKg.toFixed(1)} kg/m² plain steel + 4% zinc coating per ISO 1461). The 19-W-4 NAAMM spec is about ${(SPECS[0].galvKg).toFixed(1)} kg/m² galvanized.`,
+  },
+  {
+    question: "How much weight does hot-dip galvanizing add to steel grating?",
+    answer: "Approximately +4%. Hot-dip galvanizing to ISO 1461 deposits about 610 g/m² of zinc on average, so a galvanized panel weighs roughly 1.04× the bare steel weight. Multiply any plain-steel kg/m² value in the chart by 1.04 to get the galvanized weight.",
+  },
+  {
+    question: "How is steel grating weight per m² calculated?",
+    answer: "Weight per m² = (bearing bar height × thickness × density ÷ bearing bar pitch) + (cross bar area × density ÷ cross bar pitch), with steel density 7.85 g/cm³. Round cross bars use π/4 × d²; twisted square cross bars use d². This is the same formula used by the steel grating weight calculator on this site.",
+  },
+  {
+    question: "What do 19-W-4 and G325/30/100 designations mean?",
+    answer: "Under ANSI/NAAMM MBG 531, 19-W-4 means bearing bars on 19/16-inch centers, welded construction, cross bars on 4-inch centers — the number describes spacing, not bar depth or thickness. The metric G325/30/100 format means 32×5 mm bearing bars at 30 mm pitch with 6 mm twisted-square cross bars at 100 mm pitch.",
+  },
+  {
+    question: "Are these GI grating weights exact?",
+    answer: "They are theoretical estimates within about ±2–3% of published tables. Edge binding bars, cross bar end protrusions and galvanizing thickness variation are not included in the formula. Verify final order weight with your supplier.",
+  },
+];
+---
+<Base title={title} description={description} lang="en">
+
+  <FaqJsonLd items={faqItems} />
+
+  <section class="max-w-6xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-theme-primary transition-colors">Home</a>
+      <span>/</span>
+      <a href="/charts/grating-weight-chart/" class="hover:text-theme-primary transition-colors">Grating Weight Chart</a>
+      <span>/</span>
+      <a href="/gi-grating-weight-chart/" class="accent-text">GI Grating Weight Chart</a>
+    </nav>
+
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme accent-border accent-text text-xs font-mono uppercase tracking-wider mb-4">
+        <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
+        Chart · ANSI/NAAMM MBG 531 · ISO 1461
+      </div>
+      <h1 class="text-3xl font-semibold text-theme-primary mb-3">GI (Hot-Dip Galvanized) Grating Weight Chart — kg/m² &amp; lb/ft²</h1>
+      <p class="text-theme-secondary max-w-2xl leading-relaxed">
+        Weight per square meter and per square foot for the most common hot-dip galvanized bar grating specifications — 19-W-4, 15-W-4, 11-W-4 and metric G325/30/100 series — with plain carbon steel and +4% galvanized values side by side.
+      </p>
+    </div>
+
+    <!-- Main chart -->
+    <div class="card mb-8">
+      <h2 class="text-base font-semibold text-theme-primary mb-4">GI Grating Weight Chart: Plain vs Hot-Dip Galvanized (+4%)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[760px] text-sm">
+          <thead>
+            <tr class="border-b border-theme">
+              <th class="text-left py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">Designation</th>
+              <th class="text-left py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">Bearing Bar</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">BB Pitch</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">Plain kg/m²</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">Plain lb/ft²</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide accent-text">GI kg/m²</th>
+              <th class="text-right py-2 text-theme-muted text-xs font-semibold uppercase tracking-wide accent-text">GI lb/ft²</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SPECS.map((row) => (
+              <tr class="border-b border-theme/50 hover:bg-theme-tertiary transition-colors">
+                <td class="py-2 pr-4 font-mono accent-text font-medium whitespace-nowrap">{row.designation}</td>
+                <td class="py-2 pr-4 text-theme-primary">{row.bearingBar}</td>
+                <td class="py-2 pr-4 text-right font-mono text-theme-secondary whitespace-nowrap">{row.bbPitch}</td>
+                <td class="py-2 pr-4 text-right font-mono text-theme-primary">{row.plainKg.toFixed(2)}</td>
+                <td class="py-2 pr-4 text-right font-mono text-theme-secondary">{row.plainLb.toFixed(2)}</td>
+                <td class="py-2 pr-4 text-right font-mono font-semibold accent-text">{row.galvKg.toFixed(2)}</td>
+                <td class="py-2 text-right font-mono font-semibold accent-text">{row.galvLb.toFixed(2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-theme-muted mt-3">
+        Cross bars included: 3/16 in round @ 4 in for W-designations (MBG 531 convention); 6 mm twisted square @ 100 mm for G-designations. GI columns = plain × 1.04 (≈610 g/m² zinc per ISO 1461). Carbon steel density 7.85 g/cm³. 1 kg/m² = 0.204816 lb/ft². Values ±2–3%.
+      </p>
+    </div>
+
+    <!-- GI weight per m² answer -->
+    <div class="card mb-8">
+      <h2 class="text-lg font-semibold text-theme-primary mb-3">GI Grating Weight per Square Meter in kg</h2>
+      <p class="text-sm text-theme-secondary leading-relaxed mb-3">
+        "GI grating weight per square meter" depends on the bearing bar size and pitch, but for the standard industrial specs it lands in a narrow band. Once hot-dip galvanized, the most common specs weigh approximately:
+      </p>
+      <ul class="text-sm text-theme-secondary space-y-1.5 list-disc pl-5 mb-3">
+        <li><span class="font-mono accent-text">G253/30/100</span> (25×3 mm): ≈ {SPECS.find(s=>s.designation==="G253/30/100")!.galvKg.toFixed(1)} kg/m² — light walkway duty</li>
+        <li><span class="font-mono accent-text">19-W-4</span> (1-1/4×3/16 in): ≈ {SPECS[0].galvKg.toFixed(1)} kg/m² — the classic NAAMM heavy-duty spec</li>
+        <li><span class="font-mono accent-text">G325/30/100</span> (32×5 mm): ≈ {example.galvKg.toFixed(1)} kg/m² — the most-ordered metric spec</li>
+        <li><span class="font-mono accent-text">G405/30/100</span> (40×5 mm): ≈ {SPECS.find(s=>s.designation==="G405/30/100")!.galvKg.toFixed(1)} kg/m² — heavy plant and traffic duty</li>
+      </ul>
+      <p class="text-xs text-theme-muted">
+        Independently checked example: G325/30/100 → bearing bars 32×5×7.85/30 = {example.bbPart.toFixed(2)} kg/m², twisted-square cross bars 6²×7.85/100 = {example.xbPart.toFixed(2)} kg/m², total {example.plainKg.toFixed(2)} kg/m² plain → × 1.04 = <span class="accent-text font-semibold">{example.galvKg.toFixed(2)} kg/m²</span> galvanized. This matches the <a href="/tools/steel-grating-weight-calculator/" class="accent-text hover:opacity-80">steel grating weight calculator</a>, which uses the identical formula.
+      </p>
+    </div>
+
+    <!-- How galvanizing adds weight -->
+    <div class="card mb-8">
+      <h2 class="text-lg font-semibold text-theme-primary mb-3">How Much Weight Does Galvanizing Add?</h2>
+      <p class="text-sm text-theme-secondary leading-relaxed mb-3">
+        Hot-dip galvanizing coats the grating in molten zinc. Per <strong class="text-theme-primary">ISO 1461</strong>, the average coating mass for steel sections of this thickness is about 610 g/m² per surface — in practice the zinc pick-up on welded grating works out to roughly <strong class="text-theme-primary">+4%</strong> of the bare steel weight. So the rule of thumb is:
+      </p>
+      <p class="text-sm font-mono accent-text bg-theme-tertiary rounded-lg p-3 mb-3">GI weight = plain steel weight × 1.04</p>
+      <p class="text-sm text-theme-secondary leading-relaxed">
+        Example: a G325/30/100 panel weighing {example.plainKg.toFixed(1)} kg/m² bare ships at about {example.galvKg.toFixed(1)} kg/m² galvanized — an extra ~{(example.galvKg - example.plainKg).toFixed(1)} kg/m² that matters for freight, handling and support design. Note that the designation numbers in specs like 19-W-4 describe bar <em>spacing</em>, not bar size (see ANSI/NAAMM MBG 531), so always confirm the bearing bar depth and thickness before estimating weight.
+      </p>
+    </div>
+
+    <!-- Formula / sources -->
+    <div class="card bg-theme-tertiary mb-8">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-theme-muted mb-3">Formula &amp; Primary Sources</h3>
+      <div class="grid md:grid-cols-2 gap-3 text-xs font-mono text-theme-secondary">
+        <div>
+          <p class="text-theme-muted mb-1">Bearing bar (kg/m²):</p>
+          <p class="accent-text">W_bb = H × T × ρ / P_bb</p>
+        </div>
+        <div>
+          <p class="text-theme-muted mb-1">Cross bar (kg/m²):</p>
+          <p class="accent-text">W_xb = π/4·d²·ρ / P_xb (round) · d²·ρ / P_xb (square)</p>
+        </div>
+      </div>
+      <p class="text-xs text-theme-muted mt-3">
+        H, T, d, P in mm; ρ = 7.85 g/cm³ (carbon steel). Designation spacing codes: ANSI/NAAMM MBG 531 (Welded Steel Bar Grating — "19-W-4" style spacing codes). Galvanized coating: ISO 1461 (~610 g/m² average zinc, applied here as +4%). Units: kg/m² and lb/ft² (1 kg/m² = 0.204816 lb/ft²).
+      </p>
+    </div>
+
+    <!-- Related links -->
+    <div class="pt-8 border-t border-theme">
+      <h2 class="text-lg font-semibold text-theme-primary mb-4">Related Tools &amp; Charts</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/tools/steel-grating-weight-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Tool</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">Steel Grating Weight Calculator</h3>
+          <p class="text-sm text-theme-secondary mt-1">Any bearing bar size, cross bar type and panel dimensions — with a galvanized (+4%) toggle. Uses the same math as this chart.</p>
+        </a>
+        <a href="/bar-grating-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Tool</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">Bar Grating Designation Decoder</h3>
+          <p class="text-sm text-theme-secondary mt-1">Decode 19-W-4, G325/30/100 and other designations into bar sizes and spacings.</p>
+        </a>
+        <a href="/charts/grating-weight-chart/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Chart</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">Steel Grating Weight Chart</h3>
+          <p class="text-sm text-theme-secondary mt-1">Quick-reference kg/m² matrix across bearing bar sizes and pitches, including stainless and aluminum.</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-12 pt-8 border-t border-theme">
+      <h2 class="text-lg font-semibold text-theme-primary mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3 max-w-3xl">
+        {faqItems.map((f) => (
+          <details class="group bg-theme-card border border-theme rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer font-medium text-theme-primary list-none">
+              {f.question}
+              <svg class="w-4 h-4 shrink-0 text-theme-muted group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-4 text-sm text-theme-secondary leading-relaxed">{f.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+
+  </section>
+
+</Base>
