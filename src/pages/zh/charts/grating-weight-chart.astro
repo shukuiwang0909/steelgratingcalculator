@@ -32,6 +32,17 @@ function parseSpec(s: string) {
   return m ? { H: parseInt(m[1]), T: parseInt(m[2]) } : { H: 0, T: 0 };
 }
 
+// 热镀锌按 ISO 1461：镀锌重量 = 裸钢重量 × 1.04（+4% 锌层）
+// 1 kg/m² = 0.204816 lb/ft²，与 src/lib/grating-weight.ts 一致
+const GALV_FACTOR = 1.04;
+const KG_M2_TO_LB_FT2 = 0.204816;
+function galvOf(plain: string): string {
+  return (parseFloat(plain) * GALV_FACTOR).toFixed(2);
+}
+function lbOf(kg: string): string {
+  return (parseFloat(kg) * KG_M2_TO_LB_FT2).toFixed(2);
+}
+
 const POPULAR = [
   { label: "20×3@30", bb: "20×3 mm", P: 30 },
   { label: "25×3@30", bb: "25×3 mm", P: 30 },
@@ -77,15 +88,19 @@ const POPULAR = [
             <tr class="border-b border-theme">
               <th class="text-left py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">承重扁钢</th>
               <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">扁钢间距 (mm)</th>
-              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">碳钢</th>
-              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">不锈钢 304</th>
-              <th class="text-right py-2 text-theme-muted text-xs font-semibold uppercase tracking-wide">铝合金</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">碳钢裸重 kg/m²</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide accent-text">碳钢镀锌 kg/m²</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">碳钢裸重 lb/ft²</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide accent-text">碳钢镀锌 lb/ft²</th>
+              <th class="text-right py-2 pr-4 text-theme-muted text-xs font-semibold uppercase tracking-wide">不锈钢 304 kg/m²</th>
+              <th class="text-right py-2 text-theme-muted text-xs font-semibold uppercase tracking-wide">铝合金 kg/m²</th>
             </tr>
           </thead>
           <tbody>
             {POPULAR.map((row) => {
               const { H, T } = parseSpec(row.bb);
               const steel = totalW(H, T, row.P, 7.85);
+              const galv = galvOf(steel);
               const ss = totalW(H, T, row.P, 7.93);
               const al = totalW(H, T, row.P, 2.7);
               const isPopular = row.label === "25×5@30";
@@ -94,18 +109,21 @@ const POPULAR = [
                   <td class="py-2 pr-4 font-mono text-theme-primary font-medium">{row.bb}</td>
                   <td class="py-2 pr-4 text-right font-mono text-theme-secondary">{row.P}</td>
                   <td class="py-2 pr-4 text-right font-mono">
-                    <span class={isPopular ? 'accent-text font-bold' : 'text-theme-primary'}>{steel} kg/m²</span>
+                    <span class={isPopular ? 'accent-text font-bold' : 'text-theme-primary'}>{steel}</span>
                     {isPopular && <span class="ml-2 text-xs text-theme-muted">（标准）</span>}
                   </td>
-                  <td class="py-2 pr-4 text-right font-mono text-theme-secondary">{ss} kg/m²</td>
-                  <td class="py-2 text-right font-mono text-theme-secondary">{al} kg/m²</td>
+                  <td class="py-2 pr-4 text-right font-mono font-semibold accent-text">{galv}</td>
+                  <td class="py-2 pr-4 text-right font-mono text-theme-secondary">{lbOf(steel)}</td>
+                  <td class="py-2 pr-4 text-right font-mono accent-text">{lbOf(galv)}</td>
+                  <td class="py-2 pr-4 text-right font-mono text-theme-secondary">{ss}</td>
+                  <td class="py-2 text-right font-mono text-theme-secondary">{al}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-theme-muted mt-3">已含横杆：6 mm 圆钢 @ 50 mm 间距。热镀锌重量约增加 +4%（ISO 1461）。数值误差 ±2–3%。</p>
+      <p class="text-xs text-theme-muted mt-3">已含横杆：6 mm 圆钢 @ 50 mm 间距。镀锌列 = 裸重 × 1.04（ISO 1461 热浸镀锌，约 610 g/m² 锌层）。裸重与镀锌均标注 kg/m² 与 lb/ft²，不会混淆。公式来源：NAAMM MBG 531（2017）/ GB/T 12755 棒材质量法 — 重量 =（高 × 厚 × 7.85）/ 间距 + 横杆。已核对示例：25×5 mm @ 30 mm 间距 = 32.71（扁钢）+ 4.45（横杆）= 37.15 kg/m² 裸重 → 38.64 kg/m² 镀锌。数值误差 ±2–3%。</p>
     </div>
 
     <!-- 完整矩阵表 -->
@@ -140,12 +158,45 @@ const POPULAR = [
       </div>
     </div>
 
+    <!-- 热镀锌碳钢重量矩阵 -->
+    <div class="card mb-8">
+      <h2 class="text-base font-semibold text-theme-primary mb-4">热镀锌碳钢重量矩阵（kg/m²）— 裸重 × 1.04，ISO 1461</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-theme">
+              <th class="text-left py-2 pr-6 text-theme-muted text-xs font-semibold uppercase tracking-wide">承重扁钢</th>
+              {SPECS[0].pitch.map(p => (
+                <th class="text-right py-2 px-3 text-theme-muted text-xs font-semibold uppercase tracking-wide">{p} mm 间距</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {SPECS.map((row) => {
+              const { H, T } = parseSpec(row.bb);
+              return (
+                <tr class="border-b border-theme/50 hover:bg-theme-tertiary transition-colors">
+                  <td class="py-2 pr-6 font-mono text-theme-primary font-medium">{row.bb}</td>
+                  {row.pitch.map(P => (
+                    <td class="py-2 px-3 text-right font-mono accent-text">
+                      {galvOf(totalW(H, T, P))}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-theme-muted mt-3">镀锌数值 = 上方碳钢裸重矩阵 × 1.04（ISO 1461 热浸镀锌锌层）。换算 lb/ft²：任意 kg/m² 数值 × 0.204816 — 例如 38.64 kg/m² 镀锌 = 7.91 lb/ft²。</p>
+    </div>
+
     <!-- 热镀锌说明 + CTA -->
     <div class="grid md:grid-cols-2 gap-4 mb-8">
       <div class="card bg-theme-tertiary">
         <h3 class="font-semibold text-theme-primary mb-2 text-sm">热镀锌格栅重量</h3>
         <p class="text-sm text-theme-secondary">热镀锌格栅重量约增加 <span class="accent-text font-semibold">+4%</span>（锌层 610 g/m²，符合 ISO 1461）。将表中任意数值乘以 1.04 即可。</p>
-        <p class="text-xs text-theme-muted mt-2">示例：25×5@30 碳钢 = 37.05 kg/m² → 热镀锌后 ≈ 38.5 kg/m²</p>
+        <p class="text-xs text-theme-muted mt-2">示例：25×5@30 碳钢裸重 = 37.15 kg/m²（7.61 lb/ft²）→ 热镀锌后 = 38.64 kg/m²（7.91 lb/ft²）</p>
       </div>
       <div class="card bg-theme-tertiary">
         <h3 class="font-semibold text-theme-primary mb-2 text-sm">需要自定义计算？</h3>
