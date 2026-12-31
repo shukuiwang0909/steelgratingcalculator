@@ -7,6 +7,14 @@
     "factories": "Factories",
     "getQuote": "Get a Quote"
   },
+  "weightChart": {
+    "plainKg": "Carbon Plain kg/m²",
+    "galvKg": "Carbon GI kg/m²",
+    "plainLb": "Carbon Plain lb/ft²",
+    "galvLb": "Carbon GI lb/ft²",
+    "galvNote": "GI columns = plain × 1.04 (hot-dip galvanizing per ISO 1461, ~610 g/m² zinc).",
+    "sourceLabel": "Formula: NAAMM MBG 531 (2017) / GB/T 12755 bar-mass method; galvanized per ISO 1461."
+  },
   "hero": {
     "badge": "NAAMM MBG 531 · BS 4592 · GB/T 12755",
     "title1": "Steel Grating Calculators.",

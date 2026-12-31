@@ -7,6 +7,14 @@
     "factories": "工厂目录",
     "getQuote": "获取报价"
   },
+  "weightChart": {
+    "plainKg": "碳钢裸重 kg/m²",
+    "galvKg": "碳钢镀锌 kg/m²",
+    "plainLb": "碳钢裸重 lb/ft²",
+    "galvLb": "碳钢镀锌 lb/ft²",
+    "galvNote": "镀锌列 = 裸重 × 1.04（ISO 1461 热浸镀锌，约 610 g/m² 锌层）。",
+    "sourceLabel": "公式来源：NAAMM MBG 531（2017）/ GB/T 12755 棒材质量法；镀锌按 ISO 1461。"
+  },
   "hero": {
     "badge": "NAAMM MBG 531 · BS 4592 · GB/T 12755",
     "title1": "钢格栅计算工具。",
