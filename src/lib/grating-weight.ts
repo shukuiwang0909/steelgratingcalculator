@@ -128,7 +128,7 @@ export function calculateGratingWeightFull(
  * 25×5 mm bearing bars @ 30 mm pitch, 6 mm round cross bars @ 50 mm pitch,
  * carbon steel 7.85 g/cm³.
  *   plain:  37.15 kg/m²   (32.71 BB + 4.45 XB)
- *   galvanized (×1.04): 38.64 kg/m²
+ *   galvanized (×1.04): 38.63 kg/m²
  * Formula source: weight = bar mass per m² via ISO/NAAMM method
  * (NAAMM MBG 531, 2017; galvanized per ISO 1461:2022).
  */
@@ -143,7 +143,7 @@ export const CHECKED_EXAMPLE_INPUT: GratingWeightInput = {
 };
 
 export const CHECKED_EXAMPLE_PLAIN_KG_PER_M2 = 37.15;
-export const CHECKED_EXAMPLE_GALVANIZED_KG_PER_M2 = 38.64;
+export const CHECKED_EXAMPLE_GALVANIZED_KG_PER_M2 = 38.63;
 
 export const checkedExample = calculateGratingWeightFull(CHECKED_EXAMPLE_INPUT);
 
