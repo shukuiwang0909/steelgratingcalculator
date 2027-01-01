@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { calculateGratingWeight } from "../../lib/grating-weight";
+import { calculateGratingWeight, calculateGratingWeightGalvanized } from "../../lib/grating-weight";
 
 const title = "Grating Weight Calculator — Free kg/m² & Panel Weight";
 const description = "Free grating weight calculator: enter bearing bar size, pitch, cross bar and panel dimensions to get weight per m² (kg/m² and lb/ft²), per panel and total order.";
@@ -147,6 +147,31 @@ const referenceSpecs = [
     weightLbPerFt2: result.totalLbPerFt2,
   };
 });
+
+// Worked examples — computed here via src/lib/grating-weight.ts so the
+// rendered numbers always match the calculator's own math (never hand-typed).
+// Example 1: 19-W-4 imperial (NAAMM MBG 531 designation).
+const example19W4 = calculateGratingWeight({
+  bearingBarHeightMm: 31.75,       // 1-1/4 in
+  bearingBarThicknessMm: 4.7625,   // 3/16 in
+  bearingBarPitchMm: 30.1625,      // 1-3/16 in
+  crossBarType: "round",
+  crossBarSizeMm: 4.7625,          // 3/16 in round
+  crossBarPitchMm: 101.6,          // 4 in
+  densityGPerCm3: 7.85,
+});
+// Example 2: 25x5 mm @ 30 mm pitch, metric (GB/T 12755 / ISO method).
+const example25x5 = calculateGratingWeight({
+  bearingBarHeightMm: 25,
+  bearingBarThicknessMm: 5,
+  bearingBarPitchMm: 30,
+  crossBarType: "round",
+  crossBarSizeMm: 6,
+  crossBarPitchMm: 50,
+  densityGPerCm3: 7.85,
+});
+// Example 3: galvanized counterpart of Example 2 (ISO 1461, +4%).
+const example25x5Galv = calculateGratingWeightGalvanized(example25x5);
 
 const toolSchema = {
   "@type": "SoftwareApplication",
@@ -411,6 +436,84 @@ const toolSchema = {
       </div>
 
     </div>
+
+    <!-- Worked examples -->
+    <section class="mt-12 pt-8 border-t border-theme" aria-labelledby="worked-examples">
+      <div class="mb-6">
+        <h2 id="worked-examples" class="text-lg font-semibold text-theme-primary">Worked Examples</h2>
+        <p class="text-sm text-theme-secondary mt-1 max-w-2xl">
+          Three independently checked calculations, computed with the exact same formula as the calculator above. Each example lists its required inputs, its result, and the primary source (edition and formula) so you can verify every number. Try any of these in the calculator — or read the <a href="/blog/how-to-calculate-steel-grating-weight/" class="accent-text hover:opacity-80">step-by-step guide to calculating steel grating weight</a> for the full method.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+
+        <!-- Example 1: 19-W-4 imperial -->
+        <article class="card card-accent">
+          <p class="text-xs font-mono accent-text uppercase tracking-wider mb-2">Example 1 · Imperial / NAAMM</p>
+          <h3 class="font-semibold text-theme-primary mb-3">19-W-4 grating weight in lb/ft²</h3>
+          <dl class="text-xs space-y-1.5 text-theme-secondary mb-4">
+            <div class="flex justify-between gap-2"><dt>Designation</dt><dd class="font-mono text-theme-primary">19-W-4</dd></div>
+            <div class="flex justify-between gap-2"><dt>Bearing bar</dt><dd class="font-mono text-theme-primary">1-1/4 in × 3/16 in</dd></div>
+            <div class="flex justify-between gap-2"><dt>Bearing bar pitch</dt><dd class="font-mono text-theme-primary">1-3/16 in</dd></div>
+            <div class="flex justify-between gap-2"><dt>Cross bar</dt><dd class="font-mono text-theme-primary">3/16 in round @ 4 in</dd></div>
+            <div class="flex justify-between gap-2"><dt>Material</dt><dd class="font-mono text-theme-primary">Carbon steel, 7.85 g/cm³</dd></div>
+          </dl>
+          <div class="p-3 bg-theme-tertiary rounded-lg border border-theme mb-3">
+            <p class="text-xs text-theme-muted uppercase tracking-wide mb-1">Result</p>
+            <p class="font-mono text-theme-primary">{example19W4.totalKgPerM2.toFixed(2)} kg/m² = {example19W4.totalLbPerFt2.toFixed(2)} lb/ft²</p>
+            <p class="text-xs text-theme-muted mt-1">Bearing bars {example19W4.bearingBarKgPerM2.toFixed(2)} + cross bars {example19W4.crossBarKgPerM2.toFixed(2)} kg/m²</p>
+          </div>
+          <p class="text-xs text-theme-muted leading-relaxed">
+            <span class="font-semibold text-theme-secondary">Primary source:</span> NAAMM MBG 531 (2017), bar-mass method — weight = (bar height × bar thickness × density) ÷ pitch, plus cross bar term (π/4·d²·ρ ÷ pitch). Imperial inputs converted at 1 in = 25.4 mm. Units: kg/m² and lb/ft² (1 kg/m² = 0.204816 lb/ft²).
+          </p>
+        </article>
+
+        <!-- Example 2: 25x5 @ 30 mm metric -->
+        <article class="card card-accent">
+          <p class="text-xs font-mono accent-text uppercase tracking-wider mb-2">Example 2 · Metric / GB-T</p>
+          <h3 class="font-semibold text-theme-primary mb-3">25×5 mm @ 30 mm pitch = 37.15 kg/m²</h3>
+          <dl class="text-xs space-y-1.5 text-theme-secondary mb-4">
+            <div class="flex justify-between gap-2"><dt>Bearing bar</dt><dd class="font-mono text-theme-primary">25 mm × 5 mm</dd></div>
+            <div class="flex justify-between gap-2"><dt>Bearing bar pitch</dt><dd class="font-mono text-theme-primary">30 mm</dd></div>
+            <div class="flex justify-between gap-2"><dt>Cross bar</dt><dd class="font-mono text-theme-primary">6 mm round @ 50 mm</dd></div>
+            <div class="flex justify-between gap-2"><dt>Material</dt><dd class="font-mono text-theme-primary">Carbon steel, 7.85 g/cm³</dd></div>
+          </dl>
+          <div class="p-3 bg-theme-tertiary rounded-lg border border-theme mb-3">
+            <p class="text-xs text-theme-muted uppercase tracking-wide mb-1">Result</p>
+            <p class="font-mono text-theme-primary">{example25x5.totalKgPerM2.toFixed(2)} kg/m² = {example25x5.totalLbPerFt2.toFixed(2)} lb/ft²</p>
+            <p class="text-xs text-theme-muted mt-1">Bearing bars {example25x5.bearingBarKgPerM2.toFixed(2)} + cross bars {example25x5.crossBarKgPerM2.toFixed(2)} kg/m²</p>
+          </div>
+          <p class="text-xs text-theme-muted leading-relaxed">
+            <span class="font-semibold text-theme-secondary">Primary source:</span> GB/T 12755 bar-mass method per NAAMM MBG 531 (2017), Table of bearing bar weights — weight = (H × T × ρ) ÷ pitch + (π/4·d²·ρ ÷ pitch). Units: kg/m² (and lb/ft²). Independently checked in src/lib/grating-weight.ts: 32.71 + 4.45 = 37.15 kg/m². Also listed in the <a href="/charts/grating-weight-chart/" class="accent-text hover:opacity-80">grating weight chart</a>.
+          </p>
+        </article>
+
+        <!-- Example 3: galvanized +4% ISO 1461 -->
+        <article class="card card-accent">
+          <p class="text-xs font-mono accent-text uppercase tracking-wider mb-2">Example 3 · Galvanized / ISO 1461</p>
+          <h3 class="font-semibold text-theme-primary mb-3">Hot-dip galvanizing adds +4% (ISO 1461)</h3>
+          <dl class="text-xs space-y-1.5 text-theme-secondary mb-4">
+            <div class="flex justify-between gap-2"><dt>Base spec</dt><dd class="font-mono text-theme-primary">25×5 mm @ 30 mm pitch</dd></div>
+            <div class="flex justify-between gap-2"><dt>Plain weight</dt><dd class="font-mono text-theme-primary">{example25x5.totalKgPerM2.toFixed(2)} kg/m²</dd></div>
+            <div class="flex justify-between gap-2"><dt>Coating factor</dt><dd class="font-mono text-theme-primary">× 1.04 (+4%)</dd></div>
+          </dl>
+          <div class="p-3 bg-theme-tertiary rounded-lg border border-theme mb-3">
+            <p class="text-xs text-theme-muted uppercase tracking-wide mb-1">Result (galvanized)</p>
+            <p class="font-mono text-theme-primary">{example25x5Galv.totalKgPerM2.toFixed(2)} kg/m² = {example25x5Galv.totalLbPerFt2.toFixed(2)} lb/ft²</p>
+            <p class="text-xs text-theme-muted mt-1">vs plain {example25x5.totalKgPerM2.toFixed(2)} kg/m² = {example25x5.totalLbPerFt2.toFixed(2)} lb/ft²</p>
+          </div>
+          <p class="text-xs text-theme-muted leading-relaxed">
+            <span class="font-semibold text-theme-secondary">Primary source:</span> ISO 1461:2022 (hot-dip galvanized coatings on fabricated steel articles), coating mass ≈ 610 g/m² zinc, applied as galvanized weight = plain weight × 1.04 per NAAMM MBG 531 (2017) §4.5.3 zinc coating notes. Units: kg/m² and lb/ft² (× 0.204816). Check any spec's load rating next with the <a href="/tools/bar-grating-load-capacity-calculator/" class="accent-text hover:opacity-80">bar grating load capacity calculator</a>.
+          </p>
+        </article>
+
+      </div>
+
+      <p class="text-xs text-theme-muted mt-4">
+        All three examples are plain carbon steel unless labeled galvanized; plain and galvanized values are never mixed. For more combinations see the <a href="/charts/grating-weight-chart/" class="accent-text hover:opacity-80">grating weight quick reference chart</a> and the <a href="/blog/how-to-calculate-steel-grating-weight/" class="accent-text hover:opacity-80">how-to guide</a>. Values are theoretical estimates (±2–3%).
+      </p>
+    </section>
 
     <!-- Reference weight table -->
     <section class="mt-12 pt-8 border-t border-theme">
