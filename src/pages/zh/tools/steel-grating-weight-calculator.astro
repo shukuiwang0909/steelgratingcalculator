@@ -255,6 +255,45 @@ const description = "免费在线钢格栅重量计算器。输入承重扁钢�
 
     </div>
 
+    <!-- 计算实例 -->
+    <div class="mt-12 pt-8 border-t border-theme">
+      <h2 class="text-lg font-semibold text-theme-primary mb-2">计算实例</h2>
+      <p class="text-sm text-theme-secondary mb-6 max-w-2xl">以下三个实例均经过独立核算，可直接用于询价单或结构核算。每个实例均标注主要来源与单位。</p>
+
+      <!-- 实例 1：英制 19-W-4 -->
+      <div class="card mb-4">
+        <h3 class="font-semibold text-theme-primary mb-2">实例 1：英制格栅 19-W-4（1-1/4×3/16 承重扁钢 @ 1-3/16 英寸间距）</h3>
+        <div class="text-sm text-theme-secondary space-y-1.5">
+          <p><span class="text-theme-muted">已知输入：</span>承重扁钢 1-1/4 in × 3/16 in（= 31.75 mm × 4.7625 mm），间距 1-3/16 in（= 30.1625 mm）；横杆 φ0.2 in（≈ 5.08 mm）圆钢 @ 4 in（101.6 mm）间距；碳钢 ρ = 7.85 g/cm³。</p>
+          <p><span class="text-theme-muted">计算：</span>扁钢 = 31.75 × 4.7625 × 7.85 / 30.1625 ≈ 39.35 kg/m²；横杆 = π/4 × 5.08² × 7.85 / 101.6 ≈ 1.57 kg/m²。</p>
+          <p><span class="text-theme-muted">结果：</span><span class="accent-text font-semibold font-mono">≈ 40.92 kg/m² ≈ 8.38 lb/ft²</span>（裸重，未镀锌）。</p>
+          <p class="text-xs text-theme-muted">主要来源：NAAMM MBG 531（2017）棒材质量法，重量 =（扁钢高 × 厚 × 密度）/ 间距 + 横杆；单位：kg/m² 与 lb/ft²。更多英制规格见<a href="/zh/charts/grating-weight-chart/" class="accent-text hover:opacity-80">重量速查表</a>。</p>
+        </div>
+      </div>
+
+      <!-- 实例 2：公制 25x5 @ 30 mm -->
+      <div class="card mb-4">
+        <h3 class="font-semibold text-theme-primary mb-2">实例 2：公制格栅 25×5 mm 承重扁钢 @ 30 mm 间距</h3>
+        <div class="text-sm text-theme-secondary space-y-1.5">
+          <p><span class="text-theme-muted">已知输入：</span>承重扁钢 25 mm × 5 mm，间距 30 mm；横杆 φ6 mm 圆钢 @ 50 mm 间距；碳钢 ρ = 7.85 g/cm³。</p>
+          <p><span class="text-theme-muted">计算：</span>扁钢 = 25 × 5 × 7.85 / 30 ≈ 32.71 kg/m²；横杆 = π/4 × 6² × 7.85 / 50 ≈ 4.45 kg/m²。</p>
+          <p><span class="text-theme-muted">结果：</span><span class="accent-text font-semibold font-mono">37.15 kg/m²</span>（裸重），等于 7.61 lb/ft²。</p>
+          <p class="text-xs text-theme-muted">主要来源：NAAMM MBG 531（2017）/ GB/T 12755 棒材质量法；单位：kg/m²（换算 lb/ft² 系数 0.204816）。该结果已在 src/lib/grating-weight.ts 中作为断言校验示例。如需验证跨距承载能力，请使用<a href="/zh/tools/bar-grating-load-capacity-calculator/" class="accent-text hover:opacity-80">承载能力计算器</a>。</p>
+        </div>
+      </div>
+
+      <!-- 实例 3：ISO 1461 热镀锌 +4% -->
+      <div class="card mb-4">
+        <h3 class="font-semibold text-theme-primary mb-2">实例 3：热镀锌增重 +4%（ISO 1461）</h3>
+        <div class="text-sm text-theme-secondary space-y-1.5">
+          <p><span class="text-theme-muted">已知输入：</span>上例裸重 37.15 kg/m²，热浸镀锌锌层约 610 g/m²。</p>
+          <p><span class="text-theme-muted">计算：</span>镀锌重量 = 裸重 × 1.04 = 37.15 × 1.04。</p>
+          <p><span class="text-theme-muted">结果：</span><span class="accent-text font-semibold font-mono">38.63 kg/m² = 7.91 lb/ft²</span>（热镀锌后）。</p>
+          <p class="text-xs text-theme-muted">主要来源：ISO 1461:2022（热浸镀锌涂层，约 610 g/m² 锌层，+4%），NAAMM MBG 531（2017）第 4.5.3 节锌层说明；单位：kg/m² 与 lb/ft²。完整镀锌矩阵见<a href="/zh/charts/grating-weight-chart/" class="accent-text hover:opacity-80">重量速查表</a>。</p>
+        </div>
+      </div>
+    </div>
+
     <!-- 相关工具 -->
     <div class="mt-12 pt-8 border-t border-theme">
       <h2 class="text-lg font-semibold text-theme-primary mb-6">相关工具与指南</h2>
