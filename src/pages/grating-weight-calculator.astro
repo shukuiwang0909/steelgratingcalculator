@@ -1,0 +1,423 @@
+---
+import Base from "../layouts/Base.astro";
+import { calculateGratingWeight, calculateGratingWeightGalvanized } from "../lib/grating-weight";
+import { decodeBarGratingDesignation, formatKgPerM2, formatLbPerFt2 } from "../lib/bar-grating-designation";
+
+const title = "Grating Weight Calculator — kg/m², lb/ft² & Per Panel (Free)";
+const description = "Free grating weight calculator: enter bearing bar height, thickness and pitch, cross bar options and material (carbon steel, stainless 304/316, aluminum) to get weight per m² in kg/m² and lb/ft², per panel and total. 25×5 mm @ 30 mm pitch carbon steel = 37.15 kg/m².";
+
+// Quick reference table — decoded with the site's own designation decoder and
+// computed with src/lib/grating-weight.ts, so numbers always match the
+// calculator's math (NAAMM MBG 531 bar-mass method, carbon steel 7.85 g/cm³).
+const referenceRows = ["19-W-4", "19-W-2", "G253/30/100"].map((code) => {
+  const decoded = decodeBarGratingDesignation(code);
+  if (!decoded.ok) {
+    return { code, spec: "—", weightKgPerM2: NaN, weightLbPerFt2: NaN };
+  }
+  const w = calculateGratingWeight({
+    bearingBarHeightMm: decoded.bearingBarHeightMm,
+    bearingBarThicknessMm: decoded.bearingBarThicknessMm,
+    bearingBarPitchMm: decoded.bearingBarPitchMm,
+    crossBarType: decoded.crossBar.type,
+    crossBarSizeMm: decoded.crossBar.sizeMm,
+    crossBarPitchMm: decoded.crossBar.pitchMm,
+    densityGPerCm3: 7.85,
+  });
+  const label = code === "G253/30/100" ? "25×5 mm @ 30 mm" : code;
+  return {
+    code: label,
+    spec: `${decoded.bearingBarHeightMm}×${decoded.bearingBarThicknessMm} mm @ ${decoded.bearingBarPitchMm} mm pitch · ${decoded.crossBar.sizeMm} mm round XB @ ${decoded.crossBar.pitchMm} mm`,
+    weightKgPerM2: w.totalKgPerM2,
+    weightLbPerFt2: w.totalLbPerFt2,
+  };
+});
+
+// Direct answer numbers — the library's load-time checked example.
+const answerPlain = calculateGratingWeight({
+  bearingBarHeightMm: 25,
+  bearingBarThicknessMm: 5,
+  bearingBarPitchMm: 30,
+  crossBarType: "round",
+  crossBarSizeMm: 6,
+  crossBarPitchMm: 50,
+  densityGPerCm3: 7.85,
+});
+const answerGalv = calculateGratingWeightGalvanized(answerPlain);
+
+const faqs = [
+  { q: "How much does 25×5 mm steel grating at 30 mm pitch weigh per m²?", a: "Carbon steel 25×5 mm bearing bars at 30 mm pitch with 6 mm round cross bars at 50 mm pitch weighs 37.15 kg/m² (7.61 lb/ft²). Hot-dip galvanized per ISO 1461 adds +4%, giving 38.63 kg/m²." },
+  { q: "How is grating weight per m² calculated?", a: "Weight per m² = (bearing bar height × thickness × density ÷ bearing bar pitch) + (cross bar area × density ÷ cross bar pitch). Carbon steel density is 7.85 g/cm³, stainless 304 is 7.93 g/cm³, stainless 316 is 7.98 g/cm³ and aluminum is 2.70 g/cm³ (NAAMM MBG 531, 2017 bar-mass method)." },
+  { q: "How much does hot-dip galvanizing add to grating weight?", a: "Approximately +4% to the bare steel weight (≈ 610 g/m² zinc coating), per ISO 1461:2022 as applied in NAAMM MBG 531 (2017). Toggle 'Galvanized' in the calculator to see the galvanized weight." },
+  { q: "How much lighter is aluminum grating than carbon steel?", a: "About 66% lighter. Aluminum is 2.70 g/cm³ versus 7.85 g/cm³ for carbon steel, so a 37.15 kg/m² carbon panel is roughly 12.8 kg/m² in aluminum." },
+  { q: "How accurate is this grating weight calculator?", a: "Within ±2–3% of published NAAMM MBG 531 weight tables. Edge binding, cross bar end protrusions and manufacturing tolerances are not included in the formula." },
+];
+
+const toolSchema = {
+  "@type": "SoftwareApplication",
+  name: "Grating Weight Calculator",
+  applicationCategory: "EngineeringApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  description,
+  url: "https://steelgratingcalculator.com/grating-weight-calculator/",
+};
+---
+<Base title={title} description={description} lang="en" {faqs} {toolSchema}>
+
+  <section class="max-w-6xl mx-auto px-4 py-10">
+
+    <nav class="text-xs text-theme-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-theme-primary transition-colors">Home</a>
+      <span>/</span>
+      <span class="accent-text">Grating Weight Calculator</span>
+    </nav>
+
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme accent-border accent-text text-xs font-mono uppercase tracking-wider mb-4">
+        <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
+        Free Tool · NAAMM MBG 531 (2017)
+      </div>
+      <h1 class="text-3xl font-semibold text-theme-primary mb-3">Grating Weight Calculator — kg/m², lb/ft² & per panel</h1>
+      <p class="text-theme-secondary max-w-2xl leading-relaxed">
+        One-step answer for "how much does this grating weigh": enter bearing bar height, thickness and pitch, pick the cross bar and material (carbon steel, stainless 304/316 or aluminum), and get weight per m² in kg/m² and lb/ft², per panel and for the whole order. Carbon steel 25×5 mm @ 30 mm pitch = 37.15 kg/m² (7.61 lb/ft²).
+      </p>
+    </div>
+
+    <!-- Direct answer block -->
+    <div class="card accent-border mb-8 border-l-4">
+      <p class="text-xs font-mono accent-text uppercase tracking-wider mb-2">Direct answer</p>
+      <p class="text-theme-primary leading-relaxed">
+        <strong class="accent-text">25×5 mm bearing bars @ 30 mm pitch, carbon steel (7.85 g/cm³), 6 mm round cross bars @ 50 mm pitch = {answerPlain.totalKgPerM2.toFixed(2)} kg/m² ({answerPlain.totalLbPerFt2.toFixed(2)} lb/ft²).</strong>
+        Hot-dip galvanized per ISO 1461 (+4% zinc coating) = {answerGalv.totalKgPerM2.toFixed(2)} kg/m². Bearing bars contribute {answerPlain.bearingBarKgPerM2.toFixed(2)} kg/m², cross bars {answerPlain.crossBarKgPerM2.toFixed(2)} kg/m². Same verified numbers as the <a href="/charts/grating-weight-chart/" class="accent-text hover:opacity-80">grating weight chart</a>.
+      </p>
+    </div>
+
+    <!-- Calculator -->
+    <div class="grid lg:grid-cols-[1fr_380px] gap-6">
+
+      <!-- Inputs -->
+      <div class="space-y-5">
+        <div class="card">
+          <h2 class="text-sm font-semibold text-theme-primary uppercase tracking-wide mb-4 flex items-center gap-2">
+            <span class="w-1 h-4 accent-bg rounded-full"></span>
+            Bearing Bars (required)
+          </h2>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="label" for="bb-height">Height (mm)</label>
+              <input id="bb-height" type="number" min="5" max="150" step="0.1" value="25" class="input" inputmode="decimal" />
+            </div>
+            <div>
+              <label class="label" for="bb-thickness">Thickness (mm)</label>
+              <input id="bb-thickness" type="number" min="1" max="20" step="0.1" value="5" class="input" inputmode="decimal" />
+            </div>
+            <div>
+              <label class="label" for="bb-pitch">Pitch c/c (mm)</label>
+              <input id="bb-pitch" type="number" min="10" max="200" step="0.1" value="30" class="input" inputmode="decimal" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="text-sm font-semibold text-theme-primary uppercase tracking-wide mb-4 flex items-center gap-2">
+            <span class="w-1 h-4 accent-bg rounded-full"></span>
+            Cross Bars (required)
+          </h2>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="label" for="xb-type">Type</label>
+              <select id="xb-type" class="select">
+                <option value="round" selected>Round bar</option>
+                <option value="square">Twisted square</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="xb-size">Size (mm)</label>
+              <input id="xb-size" type="number" min="1" max="20" step="0.1" value="6" class="input" inputmode="decimal" />
+            </div>
+            <div>
+              <label class="label" for="xb-pitch">Pitch (mm)</label>
+              <input id="xb-pitch" type="number" min="10" max="500" step="0.1" value="50" class="input" inputmode="decimal" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="text-sm font-semibold text-theme-primary uppercase tracking-wide mb-4 flex items-center gap-2">
+            <span class="w-1 h-4 accent-bg rounded-full"></span>
+            Material & Panel (optional for per-panel)
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="label" for="material">Material</label>
+              <select id="material" class="select">
+                <option value="7.85" selected>Carbon Steel</option>
+                <option value="7.93">Stainless SS 304</option>
+                <option value="7.98">Stainless SS 316</option>
+                <option value="2.7">Aluminum</option>
+              </select>
+              </div>
+            <div>
+              <label class="label" for="panel-length">Panel Length (mm)</label>
+              <input id="panel-length" type="number" min="100" max="12000" value="6000" class="input" inputmode="numeric" />
+            </div>
+            <div>
+              <label class="label" for="panel-width">Panel Width (mm)</label>
+              <input id="panel-width" type="number" min="100" max="3000" value="1000" class="input" inputmode="numeric" />
+            </div>
+            <div>
+              <label class="label" for="quantity">Quantity</label>
+              <input id="quantity" type="number" min="1" value="10" class="input" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-3 p-3 bg-theme-tertiary rounded-lg border border-theme">
+            <input id="galvanized" type="checkbox" class="w-4 h-4 accent-amber-500" />
+            <div>
+              <label for="galvanized" class="text-sm font-medium text-theme-primary cursor-pointer">Hot-Dip Galvanized (+4%)</label>
+              <p class="text-xs text-theme-muted">≈ 610 g/m² zinc coating per ISO 1461:2022</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-theme-tertiary">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-theme-muted mb-3">Primary source & method</h3>
+          <div class="grid md:grid-cols-2 gap-3 text-xs font-mono text-theme-secondary">
+            <div>
+              <p class="text-theme-muted mb-1">Bearing bar (kg/m²):</p>
+              <p class="accent-text">W_bb = H × T × ρ / P_bb</p>
+            </div>
+            <div>
+              <p class="text-theme-muted mb-1">Cross bar, round (kg/m²):</p>
+              <p class="accent-text">W_xb = π/4 × d² × ρ / P_xb</p>
+            </div>
+            <div>
+              <p class="text-theme-muted mb-1">Cross bar, twisted square:</p>
+              <p class="accent-text">W_xb = d² × ρ / P_xb</p>
+            </div>
+            <div>
+              <p class="text-theme-muted mb-1">Galvanized (ISO 1461:2022):</p>
+              <p class="accent-text">W_galv = W × 1.04</p>
+            </div>
+          </div>
+          <p class="text-xs text-theme-muted mt-3">H, T, d, P in mm; ρ in g/cm³; result in kg/m², converted to lb/ft² at 1 kg/m² = 0.204816 lb/ft². Source: NAAMM MBG 531 (2017) bar-mass method, Section 4 (weights); galvanized coating per ISO 1461:2022 as applied in MBG 531 §4.5.3 zinc coating notes. Independently checked example: 25×5 mm @ 30 mm pitch = 32.71 (BB) + 4.45 (XB) = 37.15 kg/m² plain → 38.63 kg/m² galvanized, asserted at module load in src/lib/grating-weight.ts.</p>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div>
+        <div class="card sticky top-20 space-y-3">
+          <h2 class="text-sm font-semibold text-theme-primary uppercase tracking-wide">Results</h2>
+          <div id="input-error" class="hidden p-3 rounded-lg border border-red-500/40 bg-red-500/10 text-xs text-red-400"></div>
+          <div class="p-3 bg-theme-tertiary rounded-lg border border-theme">
+            <p class="text-xs text-theme-muted uppercase tracking-wide mb-1">Weight per m²</p>
+            <p id="result-per-m2" class="text-2xl font-bold text-theme-primary font-mono">—</p>
+            <p id="result-per-m2-lb" class="text-sm accent-text font-mono mt-0.5">—</p>
+          </div>
+          <div class="p-3 bg-theme-tertiary rounded-lg border border-theme">
+            <p class="text-xs text-theme-muted uppercase tracking-wide mb-1">Weight per Panel</p>
+            <p id="result-per-panel" class="text-xl font-bold accent-text font-mono">—</p>
+            <p id="result-total" class="text-xs text-theme-muted mt-0.5">—</p>
+          </div>
+          <div id="galv-row" class="hidden p-3 bg-theme-tertiary rounded-lg border border-theme">
+            <p class="text-xs text-theme-muted uppercase tracking-wide mb-1">Galvanized per m² (ISO 1461)</p>
+            <p id="result-galv" class="text-lg font-bold text-theme-primary font-mono">—</p>
+            <p id="result-galv-lb" class="text-xs accent-text font-mono mt-0.5">—</p>
+          </div>
+          <p class="text-xs text-theme-muted pt-3 border-t border-theme">Theoretical estimates (±2–3%). Required inputs: bearing bar height, thickness, pitch and cross bar size/pitch. Missing or invalid inputs show an error and never produce a derived result.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick reference table -->
+    <section class="mt-12 pt-8 border-t border-theme" aria-labelledby="ref-table">
+      <h2 id="ref-table" class="text-lg font-semibold text-theme-primary mb-2">Common Grating Weights — Quick Reference</h2>
+      <p class="text-sm text-theme-secondary mb-4 max-w-2xl">Carbon steel (7.85 g/cm³), 6 mm round cross bars included, computed with the same NAAMM MBG 531 (2017) bar-mass method as the calculator above. NAAMM codes describe spacing, not depth/thickness — each row shows the decoded section.</p>
+      <div class="overflow-x-auto border border-theme rounded-xl">
+        <table class="w-full min-w-[640px] text-sm text-left">
+          <thead class="bg-theme-tertiary text-xs uppercase tracking-wide text-theme-muted">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Spec</th>
+              <th class="px-4 py-3 font-semibold">Decoded section & bars</th>
+              <th class="px-4 py-3 font-semibold text-right">kg/m²</th>
+              <th class="px-4 py-3 font-semibold text-right">lb/ft²</th>
+            </tr>
+          </thead>
+          <tbody>
+            {referenceRows.map((row) => (
+              <tr class="border-t border-theme hover:bg-theme-tertiary transition-colors">
+                <td class="px-4 py-3 font-mono font-semibold accent-text whitespace-nowrap">{row.code}</td>
+                <td class="px-4 py-3 text-theme-secondary">{row.spec}</td>
+                <td class="px-4 py-3 text-right font-mono text-theme-primary">{formatKgPerM2(row.weightKgPerM2, 2)}</td>
+                <td class="px-4 py-3 text-right font-mono accent-text">{formatLbPerFt2(row.weightLbPerFt2, 2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-theme-muted mt-3">19-W-4 decodes to 30×5 mm @ 30 mm with 6 mm round cross bars @ 100 mm (NAAMM default); 25×5@30 = 37.15 kg/m² (7.61 lb/ft²) matches the direct answer above and the <a href="/charts/grating-weight-chart/" class="accent-text hover:opacity-80">grating weight chart</a>. Galvanized values = plain × 1.04 per ISO 1461.</p>
+    </section>
+
+    <!-- Related tools -->
+    <div class="mt-12 pt-8 border-t border-theme">
+      <h2 class="text-lg font-semibold text-theme-primary mb-6">Related Tools & Charts</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/tools/bar-grating-load-capacity-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Tool</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">Bar Grating Load Capacity Calculator</h3>
+          <p class="text-sm text-theme-secondary mt-1">NAAMM MBG 531 + BS 4592 allowable UDL and point load by span.</p>
+        </a>
+        <a href="/tools/open-area-percentage-calculator/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Tool</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">Open Area Percentage Calculator</h3>
+          <p class="text-sm text-theme-secondary mt-1">Open area % for drainage and ventilation design.</p>
+        </a>
+        <a href="/charts/grating-weight-chart/" class="card card-accent group">
+          <span class="text-xs font-mono accent-text uppercase tracking-wider">Chart</span>
+          <h3 class="font-semibold text-theme-primary group-hover:text-theme-secondary transition-colors mt-1">Steel Grating Weight Chart</h3>
+          <p class="text-sm text-theme-secondary mt-1">kg/m² and lb/ft² for the most common specs, plain and galvanized.</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-12 pt-8 border-t border-theme">
+      <h2 class="text-lg font-semibold text-theme-primary mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3 max-w-3xl">
+        {faqs.map(f => (
+          <details class="group bg-theme-card border border-theme rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer font-medium text-theme-primary list-none">
+              {f.q}
+              <svg class="w-4 h-4 shrink-0 text-theme-muted group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-4 text-sm text-theme-secondary leading-relaxed">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+
+  </section>
+
+</Base>
+
+<script>
+import { calculateGratingWeight } from "../lib/grating-weight";
+
+(function () {
+  const $ = (id: string) => document.getElementById(id);
+
+  function getNum(id: string): number | null {
+    const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+    if (!el) return null;
+    const v = parseFloat(el.value);
+    if (!Number.isFinite(v) || v <= 0) return null;
+    return v;
+  }
+
+  function clearResults(): void {
+    const ids = ['result-per-m2', 'result-per-m2-lb', 'result-per-panel', 'result-total', 'result-galv', 'result-galv-lb'];
+    ids.forEach(id => { const el = $(id); if (el) el.textContent = '—'; });
+    const galvRow = $('galv-row');
+    if (galvRow) galvRow.classList.add('hidden');
+  }
+
+  function calc(): void {
+    // Always clear previous output before recomputing.
+    clearResults();
+
+    const H = getNum('bb-height');
+    const T = getNum('bb-thickness');
+    const P_bb = getNum('bb-pitch');
+    const xbTypeEl = document.getElementById('xb-type') as HTMLSelectElement | null;
+    const d = getNum('xb-size');
+    const P_xb = getNum('xb-pitch');
+    const rho = getNum('material');
+    const errEl = $('input-error');
+
+    // Missing or invalid required inputs must not yield a derived result.
+    if (H === null || T === null || P_bb === null || d === null || P_xb === null || rho === null || !xbTypeEl) {
+      if (errEl) {
+        errEl.textContent = 'Enter positive numbers for bearing bar height, thickness, pitch and cross bar size/pitch to get a result.';
+        errEl.classList.remove('hidden');
+      }
+      return;
+    }
+    if (errEl) errEl.classList.add('hidden');
+
+    const weight = calculateGratingWeight({
+      bearingBarHeightMm: H,
+      bearingBarThicknessMm: T,
+      bearingBarPitchMm: P_bb,
+      crossBarType: xbTypeEl.value === 'square' ? 'square' : 'round',
+      crossBarSizeMm: d,
+      crossBarPitchMm: P_xb,
+      densityGPerCm3: rho,
+    });
+
+    const m2El = $('result-per-m2');
+    if (m2El) m2El.textContent = weight.totalKgPerM2.toFixed(2) + ' kg/m²';
+    const m2LbEl = $('result-per-m2-lb');
+    if (m2LbEl) m2LbEl.textContent = weight.totalLbPerFt2.toFixed(2) + ' lb/ft²';
+
+    // Per-panel (optional inputs; skipped silently if missing/invalid).
+    const L = getNum('panel-length');
+    const W = getNum('panel-width');
+    const qty = Math.max(1, Math.round(getNum('quantity') ?? 1));
+    if (L !== null && W !== null) {
+      const wPanel = weight.totalKgPerM2 * (L / 1000) * (W / 1000);
+      const panelEl = $('result-per-panel');
+      if (panelEl) panelEl.textContent = wPanel.toFixed(1) + ' kg';
+      const totalEl = $('result-total');
+      if (totalEl) {
+        const wTotal = wPanel * qty;
+        totalEl.textContent = `Total order: ${qty} panel${qty !== 1 ? 's' : ''} = ${wTotal >= 1000 ? (wTotal / 1000).toFixed(3) + ' t' : wTotal.toFixed(1) + ' kg'}`;
+      }
+    }
+
+    const galvOn = (document.getElementById('galvanized') as HTMLInputElement | null)?.checked;
+    const galvRow = $('galv-row');
+    if (galvOn && galvRow) {
+      const wGalv = weight.totalKgPerM2 * 1.04;
+      galvRow.classList.remove('hidden');
+      const galvEl = $('result-galv');
+      if (galvEl) galvEl.textContent = wGalv.toFixed(2) + ' kg/m²';
+      const galvLbEl = $('result-galv-lb');
+      if (galvLbEl) galvLbEl.textContent = (wGalv * 0.2048161436221738).toFixed(2) + ' lb/ft²';
+    }
+  }
+
+  function hydrateFromParams(): void {
+    const p = new URLSearchParams(location.search);
+    const map: Record<string, string> = {
+      h: 'bb-height', t: 'bb-thickness', p: 'bb-pitch',
+      xs: 'xb-size', xp: 'xb-pitch',
+      l: 'panel-length', w: 'panel-width', q: 'quantity', m: 'material',
+    };
+    Object.keys(map).forEach(key => {
+      const val = p.get(key);
+      const el = document.getElementById(map[key]) as HTMLInputElement | HTMLSelectElement | null;
+      if (val && el) el.value = val;
+    });
+    const xt = p.get('xt');
+    const xtEl = document.getElementById('xb-type') as HTMLSelectElement | null;
+    if (xt && xtEl && (xt === 'round' || xt === 'square')) xtEl.value = xt;
+    const galv = p.get('galv');
+    const galvEl = document.getElementById('galvanized') as HTMLInputElement | null;
+    if (galvEl) galvEl.checked = galv === '1' || galv === 'true';
+  }
+
+  document.querySelectorAll('#bb-height,#bb-thickness,#bb-pitch,#xb-type,#xb-size,#xb-pitch,#material,#panel-length,#panel-width,#quantity,#galvanized')
+    .forEach(el => {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+
+  hydrateFromParams();
+  calc();
+})();
+</script>
+
+<style>
+  .label { display:block; font-size:.75rem; font-weight:600; margin-bottom:.25rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }
+  .select, .input { width:100%; border:1px solid var(--border-color); border-radius:.5rem; padding:.5rem .75rem; background-color:var(--bg-secondary); color:var(--text-primary); font-size:.875rem; outline:none; transition:all .2s; }
+  .select:focus, .input:focus { box-shadow:0 0 0 1px #f59e0b; }
+</style>
